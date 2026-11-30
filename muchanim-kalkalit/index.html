@@ -501,6 +501,36 @@ body { padding-bottom: 92px; }
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "yszt08tsk5");
 </script>
+<script>
+/* מקור ההקלקה (ref) - docs/modules/lead-source-ref.md (my-aios). נשמר 30 יום בדפדפן.
+   סדר: ?ref= בקישור (מיילים/מודעות) -> utm_source -> זיהוי אפליקציה (אינסטגרם/טיקטוק/פייסבוק) -> direct.
+   מעבר פנימי באותו אתר (שאלון -> דף מכר) לא דורס את המקור שנשמר. */
+(function(){
+  var K='rl_ref', DAYS=30, clean=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,60);};
+  function detect(){
+    var ua=navigator.userAgent||'', r=document.referrer||'';
+    if(/Instagram/i.test(ua)) return 'instagram';
+    if(/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'tiktok';
+    if(/FBAN|FBAV|FB_IAB/i.test(ua)) return 'facebook';
+    if(/instagram\.com/i.test(r)) return 'instagram';
+    if(/(^|\.|\/)(facebook\.com|fb\.)/i.test(r)) return 'facebook';
+    if(/tiktok\.com/i.test(r)) return 'tiktok';
+    if(/google\./i.test(r)) return 'google';
+    return '';
+  }
+  try{
+    var q=new URLSearchParams(location.search), v=clean(q.get('ref')||q.get('utm_source'));
+    var sameSite=document.referrer && document.referrer.indexOf(location.hostname)>-1;
+    if(!v && !sameSite) v=detect();
+    if(v){ localStorage.setItem(K, JSON.stringify({v:v,t:Date.now()})); }
+  }catch(e){}
+  window.rlRef=function(){
+    try{ var s=JSON.parse(localStorage.getItem(K)||'null');
+      if(s && s.v && (Date.now()-s.t) < DAYS*864e5) return s.v; }catch(e){}
+    try{ return clean(new URLSearchParams(location.search).get('ref')) || detect() || 'direct'; }catch(e){ return 'direct'; }
+  };
+})();
+</script>
 </head><body>
 
 <div id="cursor-glow"></div>
@@ -1273,7 +1303,8 @@ function captureBuyer(lead) {
    body: JSON.stringify({
     name: lead.name || '', phone: lead.phone || '', email: lead.email || '',
     consent: document.getElementById('lf_consent').checked ? 'כן' : 'לא',
-    source: 'mochanim-kalkalit-lelida'
+    source: 'mochanim-kalkalit-lelida',
+    ref: window.rlRef ? rlRef() : ''              /* מקור ההקלקה */
    }),
    keepalive: true                                /* שורד את הניווט ל-Grow */
   }).catch(function(){});
