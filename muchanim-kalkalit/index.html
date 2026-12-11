@@ -573,6 +573,11 @@ body { padding-bottom: 92px; }
 .bonus-grid .bonus-card.open .b-more { display: none; }
 .bonus-grid .bonus-card .b-tag { font-size: 11px; }
 @media (max-width: 880px) { .bonus-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; } .bonus-grid .bonus-card .stage-emoji { display: block; margin-bottom: 4px; } .bonus-grid .bonus-card .b-tag { margin: 0; } }
+/* "מה כולל הקורס": רשימה צפופה בלי קופסאות (11.12.26) */
+.inc-list { grid-template-columns: 1fr 1fr; gap: 4px 22px; margin: 6px 0 40px; }
+.inc-list li { background: none !important; border: none !important; box-shadow: none !important; padding: 7px 0 !important; font-size: 16px; }
+.inc-list li:hover { transform: none; }
+@media (max-width: 880px) { .inc-list { grid-template-columns: 1fr; gap: 2px; } .inc-list li { font-size: 15px; } }
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
 .sticky-cta.hide-on-top a { pointer-events: none; }
