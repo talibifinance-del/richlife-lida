@@ -515,7 +515,8 @@ body { padding-bottom: 92px; }
 @media (max-width: 640px) {
   .top-offer { padding: 18px 16px 14px; }
   .top-pill { font-size: 12.5px; padding: 6px 14px; margin-bottom: 14px; }
-  .top-title { font-size: 29px; margin-bottom: 12px; }
+  .top-title { font-size: 27px; margin-bottom: 12px; }
+  .top-title br { display: none; }
   .top-sub { font-size: 16px; line-height: 1.6; margin-bottom: 18px; }
   .top-sub br { display: none; }
   .top-gets { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-bottom: 18px; }
@@ -537,6 +538,23 @@ body { padding-bottom: 92px; }
   .top-gets.outcomes li { flex-direction: row; gap: 10px; padding: 10px 13px; }
   .top-gets-lead { font-size: 15.5px; margin-bottom: 9px; }
   .top-how { font-size: 13px; margin: -6px auto 16px; }
+}
+
+/* ===== אני ויסמין ===== */
+.me-yasmin { position: relative; z-index: 1; background: #fff; }
+.me-inner { max-width: 980px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: center; }
+.me-photo { margin: 0; border-radius: 24px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 24px 60px rgba(62,84,72,.22); transform: rotate(-1.5deg); }
+.me-photo img { width: 100%; height: auto; display: block; }
+.me-text p { font-size: clamp(17px,1.9vw,20px); line-height: 1.7; color: var(--ink-soft); margin-bottom: 18px; }
+.me-text .me-big { font-weight: 900; font-size: clamp(26px,3.4vw,40px); line-height: 1.25; color: var(--ink); letter-spacing: -.02em; }
+.me-text .me-mid { font-size: clamp(19px,2.2vw,24px); color: var(--ink); }
+.me-text .me-mid strong { color: var(--pine-deep); }
+.me-sign { font-weight: 800; color: var(--pine-deep); font-size: 18px; }
+.mid-cta { position: relative; z-index: 1; text-align: center; padding: 34px 20px 46px; }
+@media (max-width: 760px) {
+  .me-inner { grid-template-columns: 1fr; gap: 26px; padding: 44px 20px; text-align: center; }
+  .me-photo { max-width: 300px; margin: 0 auto; }
+  .mid-cta .top-cta { display: block; width: 100%; }
 }
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
@@ -612,11 +630,10 @@ body { padding-bottom: 92px; }
 <section class="top-offer" id="top">
  <div class="top-offer-inner">
   <div class="top-pill">🎓 קורס דיגיטלי · מוכנים כלכלית ללידה</div>
-  <h2 class="top-title">כמה חודשים תוכלו להישאר<br>בבית עם הבייבי, <span class="accent">בלי לחץ של כסף?</span></h2>
+  <h2 class="top-title">איך להאריך את חופשת הלידה <br>ולהישאר עם הבייבי כמה שאתם רוצים, <span class="accent">בלי לחץ של כסף</span></h2>
   <p class="top-sub">קורס שעובר איתכם שלב אחרי שלב, <strong>מלפני ההיריון ועד אחרי הלידה</strong>.</p>
   <div class="top-gets-lead">בסוף הקורס אתם יודעים:</div>
   <ul class="top-gets outcomes">
-   <li><span class="tg-ico">🏡</span><strong>איך להאריך את חופשת הלידה, ולהישאר עם הבייבי כמה שאתם רוצים</strong></li>
    <li><span class="tg-ico">💸</span><strong>איך להחזיר אליכם אלפי שקלים מהקופה, מהביטוח וממס הכנסה</strong></li>
    <li><span class="tg-ico">🌱</span><strong>מה לעשות עם החיסכון לכל ילד, כדי שיחכה לבייבי סכום רציני בגיל 18</strong></li>
    <li><span class="tg-ico">🛒</span><strong>מה באמת צריך לקנות לבייבי, ועל מה חבל להוציא</strong></li>
@@ -626,7 +643,39 @@ body { padding-bottom: 92px; }
   <div class="top-how">8 מודולים קצרים · 6 מחשבונים שעושים את החשבון · בונוס: איך מדברים על כסף בזוגיות</div>
   <a class="top-cta" href="#join">אני רוצה להצטרף לקורס</a>
   <div class="top-trust">גישה מיידית · לכל החיים · <strong>14 יום החזר מלא</strong></div>
-  <a class="top-more" href="#story-section">או קודם לקרוא למה בניתי אותו ⌄</a>
+  <a class="top-more" href="#me-yasmin">או קודם לקרוא למה בניתי אותו ⌄</a>
+ </div>
+</section>
+
+<!-- ===== אני ויסמין (11.12.26) ===== -->
+<section class="me-yasmin" id="me-yasmin">
+ <div class="me-inner">
+  <figure class="me-photo fadeup-ready"><img src="images/tali-yasmin.jpg" alt="טלי עם יסמין התינוקת שלה" width="864" height="1080" loading="lazy" decoding="async"></figure>
+  <div class="me-text">
+   <p class="me-big">אני לא שולחת את יסמין לגן.<br>אני נשארת איתה בבית שנה.</p>
+   <p class="me-mid">וזו לא פריווילגיה.<br><strong>זה תכנון, וצעדים נכונים בזמן הנכון.</strong></p>
+   <p>את הצעדים האלה, לפי הסדר, הכנסתי לקורס.</p>
+   <div class="me-sign">טלי</div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== הוכחה: לקוחות שבנו קופה לחופשת לידה (11.12.26) ===== -->
+<section class="light-section white" id="proof-clients">
+ <div class="light-wrap">
+  <div class="light-eyebrow">// ככה זה נראה בפועל</div>
+  <h2 class="light-h2">לקוחות שלי שכבר בנו <span class="orange">קופה לחופשת הלידה.</span></h2>
+  <p class="light-intro">שתי הודעות שקיבלתי מלקוחות בליווי האישי. השמות מטושטשים, הקופות אמיתיות.</p>
+  <div class="proof-clients-grid">
+   <figure class="fadeup-ready">
+    <img src="images/proof-clients/kupat-hufsha-1.jpg" alt="הודעת וואטסאפ מלקוחה: יש לנו 3 קופות. אחת לבניית בית, אחת למעבר דירה, ואחת לחופשת לידה והוצאות לילד ראשון" loading="lazy" decoding="async">
+    <figcaption><strong>3 קופות, ואחת מהן לחופשת הלידה ולילד הראשון.</strong></figcaption>
+   </figure>
+   <figure class="fadeup-ready" style="--delay:.1s">
+    <img src="images/proof-clients/kupat-hufsha-2.jpg" alt="שיחת וואטסאפ עם לקוחה: 120,000 שקל לקנייה ראשונה ולהארכת חופשת הלידה, כולל דמי הלידה והמענק" loading="lazy" decoding="async">
+    <figcaption><strong>120,000 ₪ לקנייה ראשונה ולהארכת חופשת הלידה,</strong> כולל דמי הלידה והמענק.</figcaption>
+   </figure>
+  </div>
  </div>
 </section>
 
@@ -841,6 +890,8 @@ body { padding-bottom: 92px; }
 </div>
 </section>
 
+
+<div class="mid-cta"><a class="top-cta" href="#join">אני רוצה להצטרף לקורס</a><div class="top-trust">גישה מיידית · לכל החיים · <strong>14 יום החזר מלא</strong></div></div>
 <!-- ===== OUTCOMES + טבלת סיכום ===== -->
 <section class="light-section alt" id="outcomes">
  <div class="light-wrap">
@@ -909,26 +960,9 @@ body { padding-bottom: 92px; }
  </div>
 </section>
 
-<!-- ===== BONUSES ===== -->
-<!-- ===== הוכחה: לקוחות שבנו קופה לחופשת לידה (11.12.26) ===== -->
-<section class="light-section white" id="proof-clients">
- <div class="light-wrap">
-  <div class="light-eyebrow">// ככה זה נראה בפועל</div>
-  <h2 class="light-h2">לקוחות שלי שכבר בנו <span class="orange">קופה לחופשת הלידה.</span></h2>
-  <p class="light-intro">שתי הודעות שקיבלתי מלקוחות בליווי האישי. השמות מטושטשים, הקופות אמיתיות.</p>
-  <div class="proof-clients-grid">
-   <figure class="fadeup-ready">
-    <img src="images/proof-clients/kupat-hufsha-1.jpg" alt="הודעת וואטסאפ מלקוחה: יש לנו 3 קופות. אחת לבניית בית, אחת למעבר דירה, ואחת לחופשת לידה והוצאות לילד ראשון" loading="lazy" decoding="async">
-    <figcaption><strong>3 קופות, ואחת מהן לחופשת הלידה ולילד הראשון.</strong></figcaption>
-   </figure>
-   <figure class="fadeup-ready" style="--delay:.1s">
-    <img src="images/proof-clients/kupat-hufsha-2.jpg" alt="שיחת וואטסאפ עם לקוחה: 120,000 שקל לקנייה ראשונה ולהארכת חופשת הלידה, כולל דמי הלידה והמענק" loading="lazy" decoding="async">
-    <figcaption><strong>120,000 ₪ לקנייה ראשונה ולהארכת חופשת הלידה,</strong> כולל דמי הלידה והמענק.</figcaption>
-   </figure>
-  </div>
- </div>
-</section>
 
+<div class="mid-cta"><a class="top-cta" href="#join">אני רוצה להצטרף לקורס</a><div class="top-trust">גישה מיידית · לכל החיים · <strong>14 יום החזר מלא</strong></div></div>
+<!-- ===== BONUSES ===== -->
 <section class="bonuses" id="bonuses">
  <div class="bonuses-wrap">
   <div class="section-label">// וזה לא הכל</div>
