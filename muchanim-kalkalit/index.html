@@ -527,6 +527,16 @@ body { padding-bottom: 92px; }
   .top-trust { font-size: 13.5px; margin-top: 10px; }
   .top-more { margin-top: 16px; font-size: 14px; }
 }
+.top-gets-lead { font-weight: 800; font-size: 17px; color: var(--pine-deep); margin-bottom: 12px; }
+.top-gets.outcomes li { align-items: center; }
+.top-gets.outcomes li strong { font-weight: 700; }
+.top-how { font-size: 14.5px; color: var(--ink-soft); margin: -10px auto 26px; max-width: 700px; }
+@media (max-width: 640px) {
+  .top-gets.outcomes { grid-template-columns: 1fr; gap: 7px; }
+  .top-gets.outcomes li { flex-direction: row; gap: 10px; padding: 10px 13px; }
+  .top-gets-lead { font-size: 15.5px; margin-bottom: 9px; }
+  .top-how { font-size: 13px; margin: -6px auto 16px; }
+}
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
 .sticky-cta.hide-on-top a { pointer-events: none; }
@@ -602,14 +612,15 @@ body { padding-bottom: 92px; }
  <div class="top-offer-inner">
   <div class="top-pill">🎓 קורס דיגיטלי · מוכנים כלכלית ללידה</div>
   <h2 class="top-title">כמה חודשים תוכלו להישאר<br>בבית עם הבייבי, <span class="accent">בלי לחץ של כסף?</span></h2>
-  <p class="top-sub">קורס שעובר איתכם שלב אחרי שלב, <strong>מלפני ההיריון ועד אחרי הלידה</strong>. <br>בסוף יש לכם מספר, תוכנית, ורשימה של כל מה שמגיע לכם.</p>
-  <ul class="top-gets">
-   <li><span class="tg-ico">🎬</span><span><strong>8 מודולי וידאו קצרים</strong><span class="tg-txt">לפי השלב שאתם בו, בקצב שלכם</span></span></li>
-   <li><span class="tg-ico">🧮</span><span><strong>6 מחשבונים</strong><span class="tg-txt">דמי לידה, כמה חודשים בבית, כמה עולה חודש עם תינוק</span></span></li>
-   <li><span class="tg-ico">💎</span><span><strong>מפת 36 הטבות והחזרים</strong><span class="tg-txt">מתי מגיעה כל אחת וממי מבקשים אותה</span></span></li>
-   <li><span class="tg-ico">📝</span><span><strong>צ'ק-ליסט לפי הסדר</strong><span class="tg-txt">מסמנים מה עשיתם, ושום זכות לא נופלת</span></span></li>
-   <li class="tg-bonus"><span class="tg-ico">🎁</span><span><strong>בונוס: קורס צוות כלכלי מנצח</strong><span class="tg-txt">איך מדברים על כסף בזוגיות בלי שזה יהפוך לריב</span></span></li>
+  <p class="top-sub">קורס שעובר איתכם שלב אחרי שלב, <strong>מלפני ההיריון ועד אחרי הלידה</strong>.</p>
+  <div class="top-gets-lead">בסוף הקורס אתם יודעים:</div>
+  <ul class="top-gets outcomes">
+   <li><span class="tg-ico">🏡</span><strong>כמה חודשים תוכלו להישאר בבית, וכמה עולה כל חודש נוסף</strong></li>
+   <li><span class="tg-ico">🔢</span><strong>כמה כסף ייכנס לכם בדמי הלידה</strong></li>
+   <li><span class="tg-ico">🧾</span><strong>אילו החזרים והטבות מגיעים לכם, ומתי מבקשים כל אחד</strong></li>
+   <li><span class="tg-ico">🌱</span><strong>כמה לחסוך מהיום כדי להגיע לשם</strong></li>
   </ul>
+  <div class="top-how">8 מודולים קצרים · 6 מחשבונים שעושים את החשבון · בונוס: איך מדברים על כסף בזוגיות</div>
   <a class="top-cta" href="#join">אני רוצה להצטרף לקורס</a>
   <div class="top-trust">גישה מיידית · לכל החיים · <strong>14 יום החזר מלא</strong></div>
   <a class="top-more" href="#story-section">או קודם לקרוא למה בניתי אותו ⌄</a>
