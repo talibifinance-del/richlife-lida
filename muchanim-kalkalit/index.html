@@ -492,6 +492,60 @@ body { padding-bottom: 92px; }
 .valuebox .vb-num .cur { font-size: .62em; margin-inline-start: 6px; font-weight: 800; }
 /* טרקוטה כטקסט על רקע בהיר: #c1553f נותן 3.95:1 ונופל בתקן. הגוון הכהה יותר עובר AA (5.1:1)
    ונשאר אותו אדום מותגי. הצורה העגולה/האייקונים ממשיכים ב-#c1553f המקורי. */
+
+/* ===== מסך ראשון: מה מקבלים (11.12.26) ===== */
+.top-offer { position: relative; z-index: 1; padding: 46px 24px 30px; text-align: center; }
+.top-offer-inner { max-width: 860px; margin: 0 auto; }
+.top-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(var(--pine-rgb),.1); border: 1px solid rgba(var(--pine-rgb),.3); border-radius: 100px; padding: 8px 18px; font-size: 14px; font-weight: 700; color: var(--pine-deep); margin-bottom: 22px; }
+.top-title { font-weight: 900; font-size: clamp(30px,4.6vw,54px); line-height: 1.12; letter-spacing: -.025em; color: var(--ink); margin-bottom: 18px; }
+.top-title .accent { color: var(--pine-deep); background: linear-gradient(180deg, transparent 62%, rgba(var(--sage-rgb),.75) 62%); padding: 0 4px; }
+.top-sub { font-size: clamp(17px,2vw,21px); line-height: 1.7; color: var(--ink-soft); max-width: 680px; margin: 0 auto 30px; }
+.top-sub strong { color: var(--ink); }
+.top-gets { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; max-width: 760px; margin: 0 auto 30px; padding: 0; text-align: right; }
+.top-gets li { display: flex; align-items: flex-start; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 15px 18px; font-size: 16px; line-height: 1.5; color: var(--ink); box-shadow: 0 6px 18px rgba(30,43,37,.05); }
+.top-gets li .tg-ico { font-size: 22px; line-height: 1.2; flex-shrink: 0; }
+.top-gets li strong { display: block; font-weight: 800; }
+.top-gets li span.tg-txt { color: var(--ink-soft); font-size: 14.5px; }
+.top-gets li.tg-bonus { grid-column: 1 / -1; background: var(--sage-tint); border-style: dashed; border-color: rgba(var(--pine-rgb),.45); }
+.top-cta { display: inline-block; background: linear-gradient(120deg, var(--pine-darker) 0%, var(--pine-deep) 100%); color: #fff; font-weight: 800; font-size: 18px; padding: 18px 40px; border-radius: 14px; text-decoration: none; box-shadow: 0 10px 30px rgba(var(--pine-rgb),.4); transition: transform .25s, box-shadow .25s; }
+.top-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(var(--pine-rgb),.55); }
+.top-trust { margin-top: 14px; font-size: 14.5px; color: var(--ink-soft); }
+.top-trust strong { color: var(--pine-deep); }
+.top-more { display: block; margin: 26px auto 0; color: var(--pine-deep); font-size: 15px; font-weight: 700; text-decoration: none; }
+@media (max-width: 640px) {
+  .top-offer { padding: 18px 16px 14px; }
+  .top-pill { font-size: 12.5px; padding: 6px 14px; margin-bottom: 14px; }
+  .top-title { font-size: 29px; margin-bottom: 12px; }
+  .top-sub { font-size: 16px; line-height: 1.6; margin-bottom: 18px; }
+  .top-sub br { display: none; }
+  .top-gets { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-bottom: 18px; }
+  .top-gets li { flex-direction: column; gap: 4px; padding: 11px 12px; font-size: 14.5px; line-height: 1.35; border-radius: 13px; }
+  .top-gets li .tg-ico { font-size: 20px; }
+  .top-gets li span.tg-txt { display: none; }
+  .top-gets li.tg-bonus { flex-direction: row; align-items: center; gap: 10px; }
+  .top-cta { display: block; width: 100%; padding: 16px 20px; font-size: 17px; }
+  .top-trust { font-size: 13.5px; margin-top: 10px; }
+  .top-more { margin-top: 16px; font-size: 14px; }
+}
+/* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
+.sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
+.sticky-cta.hide-on-top a { pointer-events: none; }
+.sticky-cta { transition: opacity .3s, transform .3s; }
+
+/* ===== הוכחה: לקוחות שבנו קופה לחופשת לידה ===== */
+.proof-clients-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; align-items: start; max-width: 980px; margin: 0 auto; }
+.proof-clients-grid figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 12px; box-shadow: 0 14px 36px rgba(30,43,37,.08); }
+.proof-clients-grid img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.proof-clients-grid figcaption { font-size: 15px; line-height: 1.6; color: var(--ink-soft); padding: 12px 6px 4px; }
+.proof-clients-grid figcaption strong { color: var(--ink); }
+.proof-note { text-align: center; font-size: 13.5px; color: var(--ink-soft); margin-top: 18px; }
+@media (max-width: 760px) { .proof-clients-grid { grid-template-columns: 1fr; } }
+
+/* ===== אחריות 14 יום ===== */
+.guarantee { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.1); border: 1px dashed rgba(238,244,239,.45); border-radius: 16px; padding: 16px 18px; margin: 0 0 26px; text-align: right; }
+.guarantee .g-ico { font-size: 26px; line-height: 1; flex-shrink: 0; }
+.guarantee .g-h { font-weight: 800; color: #fff; font-size: 17px; margin-bottom: 4px; }
+.guarantee .g-t { color: var(--on-dark); font-size: 15px; line-height: 1.6; }
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -543,6 +597,25 @@ body { padding-bottom: 92px; }
  <div class="scene-grid"></div>
 </div>
 
+<!-- ===== מסך ראשון: מה מקבלים (11.12.26) ===== -->
+<section class="top-offer" id="top">
+ <div class="top-offer-inner">
+  <div class="top-pill">🎓 קורס דיגיטלי · מוכנים כלכלית ללידה</div>
+  <h2 class="top-title">כמה חודשים תוכלו להישאר<br>בבית עם הבייבי, <span class="accent">בלי לחץ של כסף?</span></h2>
+  <p class="top-sub">קורס שעובר איתכם שלב אחרי שלב, <strong>מלפני ההיריון ועד אחרי הלידה</strong>. <br>בסוף יש לכם מספר, תוכנית, ורשימה של כל מה שמגיע לכם.</p>
+  <ul class="top-gets">
+   <li><span class="tg-ico">🎬</span><span><strong>8 מודולי וידאו קצרים</strong><span class="tg-txt">לפי השלב שאתם בו, בקצב שלכם</span></span></li>
+   <li><span class="tg-ico">🧮</span><span><strong>6 מחשבונים</strong><span class="tg-txt">דמי לידה, כמה חודשים בבית, כמה עולה חודש עם תינוק</span></span></li>
+   <li><span class="tg-ico">💎</span><span><strong>מפת 36 הטבות והחזרים</strong><span class="tg-txt">מתי מגיעה כל אחת וממי מבקשים אותה</span></span></li>
+   <li><span class="tg-ico">📝</span><span><strong>צ'ק-ליסט לפי הסדר</strong><span class="tg-txt">מסמנים מה עשיתם, ושום זכות לא נופלת</span></span></li>
+   <li class="tg-bonus"><span class="tg-ico">🎁</span><span><strong>בונוס: קורס צוות כלכלי מנצח</strong><span class="tg-txt">איך מדברים על כסף בזוגיות בלי שזה יהפוך לריב</span></span></li>
+  </ul>
+  <a class="top-cta" href="#join">אני רוצה להצטרף לקורס</a>
+  <div class="top-trust">גישה מיידית · לכל החיים · <strong>14 יום החזר מלא</strong></div>
+  <a class="top-more" href="#story-section">או קודם לקרוא למה בניתי אותו ⌄</a>
+ </div>
+</section>
+
 <!-- ===== STORY / PROBLEM ===== -->
 <div class="hero-hook-top">
  
@@ -556,7 +629,7 @@ body { padding-bottom: 92px; }
 
  <p><span class="hl-word lit">כי</span> <span class="hl-word lit">ילד</span> <span class="hl-word lit">זה</span> <span class="hl-word lit">דבר</span> <span class="hl-word lit">מדהים</span> <span class="hl-word lit">ומשמח,</span> <span class="hl-word lit">אבל</span> <span class="hl-word lit">במקביל</span> <span class="hl-word lit">זו</span> <strong>התחייבות של שנים</strong><span class="hl-word lit">,</span><br><span class="hl-word lit">והוצאה</span> <span class="hl-word lit">שמגיעה</span> <span class="hl-word lit">למעל</span> <strong data-pe-i="a2-91566">מיליון שקל עד גיל 18</strong><span class="hl-word lit">.</span><br><span class="hl-word lit">וסורי,</span> <span class="hl-word lit">אבל</span> <span class="hl-word lit">אתם</span> <span class="hl-word lit">יודעים</span> <span class="hl-word lit">ש</span><em>אהבה לא תחליף מטרנה, גן ילדים תקין וצרכים בסיסיים</em><span class="hl-word lit">.</span></p>
 
- <p data-pe-i="a3-16249"><span class="hl-word lit">ולא רק זה ? המדינה</span> <span class="hl-word lit">נותנת</span> <span class="hl-word lit">רק</span> <strong>15 שבועות בתשלום</strong><span class="hl-word lit">,</span><br><span class="hl-word lit">ובתוך</span> <span class="hl-word lit">תוככם</span> <span class="hl-word lit">אתם</span> <span class="hl-word lit">כבר</span> <span class="hl-word lit">מרגישים</span> <span class="hl-word lit">שזה</span> <span class="hl-word lit">פשוט</span> <span class="hl-word lit">לא</span> <span class="hl-word lit">מספיק.</span></p>
+ <p data-pe-i="a3-16249"><span class="hl-word lit">ולא רק זה, המדינה</span> <span class="hl-word lit">נותנת</span> <span class="hl-word lit">רק</span> <strong>15 שבועות בתשלום</strong><span class="hl-word lit">,</span><br><span class="hl-word lit">ובתוך</span> <span class="hl-word lit">תוככם</span> <span class="hl-word lit">אתם</span> <span class="hl-word lit">כבר</span> <span class="hl-word lit">מרגישים</span> <span class="hl-word lit">שזה</span> <span class="hl-word lit">פשוט</span> <span class="hl-word lit">לא</span> <span class="hl-word lit">מספיק.</span></p>
 
  <div class="pull-quote">ומחשבה נוספת שרצה בעיקר בראש של האישה:<br>
   <span class="pq-big" data-pe-i="a4-78299">"איך אני אשלח את התינוקת שלי אחרי 3 חודשים למעון?<br>היא צריכה את אמא שלה."</span>
@@ -823,6 +896,25 @@ body { padding-bottom: 92px; }
 </section>
 
 <!-- ===== BONUSES ===== -->
+<!-- ===== הוכחה: לקוחות שבנו קופה לחופשת לידה (11.12.26) ===== -->
+<section class="light-section white" id="proof-clients">
+ <div class="light-wrap">
+  <div class="light-eyebrow">// ככה זה נראה בפועל</div>
+  <h2 class="light-h2">לקוחות שלי שכבר בנו <span class="orange">קופה לחופשת הלידה.</span></h2>
+  <p class="light-intro">שתי הודעות שקיבלתי מלקוחות בליווי האישי. השמות מטושטשים, הקופות אמיתיות.</p>
+  <div class="proof-clients-grid">
+   <figure class="fadeup-ready">
+    <img src="images/proof-clients/kupat-hufsha-1.jpg" alt="הודעת וואטסאפ מלקוחה: יש לנו 3 קופות. אחת לבניית בית, אחת למעבר דירה, ואחת לחופשת לידה והוצאות לילד ראשון" loading="lazy" decoding="async">
+    <figcaption><strong>3 קופות, ואחת מהן לחופשת הלידה ולילד הראשון.</strong></figcaption>
+   </figure>
+   <figure class="fadeup-ready" style="--delay:.1s">
+    <img src="images/proof-clients/kupat-hufsha-2.jpg" alt="שיחת וואטסאפ עם לקוחה: 120,000 שקל לקנייה ראשונה ולהארכת חופשת הלידה, כולל דמי הלידה והמענק" loading="lazy" decoding="async">
+    <figcaption><strong>120,000 ₪ לקנייה ראשונה ולהארכת חופשת הלידה,</strong> כולל דמי הלידה והמענק.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
 <section class="bonuses" id="bonuses">
  <div class="bonuses-wrap">
   <div class="section-label">// וזה לא הכל</div>
@@ -936,7 +1028,7 @@ body { padding-bottom: 92px; }
  <div class="offer-inner">
   <div class="section-label">// אז כמה עולה לכם להצטרף?</div>
   <h2><span class="gold" data-pe-i="a3-20946">כמה שווה לכם?</span></h2>
-  <p class="offer-lead" data-pe-i="a1-92028"><span style="font-weight: bold;" contenteditable="true" spellcheck="false" data-pe-i="a2-94794"></span><div><div contenteditable="true" spellcheck="false"><br><span style="color: rgb(238, 244, 239); font-weight: bold;">יכולת ה</span><span style="color: rgb(233, 241, 242); font-weight: bold;">בחירה להישאר עוד חודש</span> עם הבייבי,<br>&nbsp;ולא לשלוח למעון בלחץ או כי אין ברירה?<br><br>עוד חודש שבו אתם <span style="font-weight: bold; color: rgb(255, 255, 255);">יודעים שיש<br>&nbsp;לכם כסף</span> להשקיע בהתפתחות שלו ובחינוך שלו?</div><div contenteditable="true" spellcheck="false"><br>לדעת לנצל את כל הזכויות שלכם <br><span style="font-weight: bold; color: rgb(255, 255, 255);">ולהרים עשרות אלפי שקלים מהרצפה ?</span></div><div contenteditable="true" spellcheck="false"><span style="font-weight: bold; color: rgb(255, 255, 255);"><br></span></div><div contenteditable="true" spellcheck="false"><span style="color: rgb(255, 255, 255); font-weight: 700;" contenteditable="true" spellcheck="false">ליצור לבייבי שלכם <br>נקודת פתיחה כלכלית טובה?</span></div><div contenteditable="true" spellcheck="false"><br>
+  <p class="offer-lead" data-pe-i="a1-92028"><span style="font-weight: bold;" contenteditable="true" spellcheck="false" data-pe-i="a2-94794"></span><div><div contenteditable="true" spellcheck="false"><br><span style="color: rgb(238, 244, 239); font-weight: bold;">יכולת ה</span><span style="color: rgb(233, 241, 242); font-weight: bold;">בחירה להישאר עוד חודש</span> עם הבייבי,<br>&nbsp;ולא לשלוח למעון בלחץ או כי אין ברירה?<br><br>עוד חודש שבו אתם <span style="font-weight: bold; color: rgb(255, 255, 255);">יודעים שיש<br>&nbsp;לכם כסף</span> להשקיע בהתפתחות שלו ובחינוך שלו?</div><div contenteditable="true" spellcheck="false"><br>לדעת לנצל את כל הזכויות שלכם <br><span style="font-weight: bold; color: rgb(255, 255, 255);">ולהרים עשרות אלפי שקלים מהרצפה?</span></div><div contenteditable="true" spellcheck="false"><span style="font-weight: bold; color: rgb(255, 255, 255);"><br></span></div><div contenteditable="true" spellcheck="false"><span style="color: rgb(255, 255, 255); font-weight: 700;" contenteditable="true" spellcheck="false">ליצור לבייבי שלכם <br>נקודת פתיחה כלכלית טובה?</span></div><div contenteditable="true" spellcheck="false"><br>
 אתם הולכים להשקיע כל כך הרבה כסף בציוד מסביב, <br>שגם ככה ישמש אתכם כמה חודשים בודדים.<br><br>
 על הקורס הזה אתם משלמים הרבה פחות!!<br>והוא <strong>הולך לחסוך לכם עשרות אלפי שקלים</strong>,<br>
 ולתת לכם לקבל את ההחלטות <strong>ממקום של בחירה, ולא ממקום של לחץ</strong>.</div></div></p>
@@ -946,12 +1038,19 @@ body { padding-bottom: 92px; }
   <div class="offer-honest">
  <p>אם לומר בכנות, הקורס הזה הולך לחסוך לכם <strong>עשרות אלפי שקלים</strong>.</p>
  <p>תכלס, אני יכולה למכור את זה ב-500 שקל בקלות. כי הוא שווה את זה, וכנראה שבהמשך זה גם יגיע לזה.</p>
- <p class="oh-last">אבל בינתיים אני מזמינה אתכם ליהנות ממחיר השקה.</p>
 </div>
  <div class="offer-card">
-   <div class="price-row"><span class="price-num">197 ₪</span></div>
-   <div class="price-split">או <strong>3 תשלומים של 66 ₪</strong></div>
+   <div class="price-row"><span class="price-num">297 ₪</span></div>
+   <div class="price-split">או <strong>3 תשלומים של 99 ₪</strong></div>
    <div class="price-note">גישה מיידית · לכל החיים</div>
+
+   <div class="guarantee">
+    <div class="g-ico">🤍</div>
+    <div>
+     <div class="g-h">14 יום, החזר מלא</div>
+     <div class="g-t">אני כל כך בטוחה שתצאו מהקורס עם ערך, שאם תוך 14 יום תרגישו שהוא לא בשבילכם, מספיק לכתוב לי ותקבלו את כל הכסף בחזרה. בלי טפסים ובלי שאלות.</div>
+    </div>
+   </div>
 
    <!-- הטופס לוכד את הפרטים ואז מעביר ל-Grow. אל תשנו את ה-id-ים - ה-JS למטה נסמך עליהם. -->
    <form class="lead-form" id="join-form" onsubmit="return false;">
@@ -962,7 +1061,7 @@ body { padding-bottom: 92px; }
     <div class="ferr" id="lf_ephone">המספר לא נראה כמו נייד ישראלי, צריך מספר שמתחיל ב-05</div>
     <label class="consent"><input type="checkbox" id="lf_consent"><span>אני מאשר/ת קבלת דיוור מטלי בנימינוב שרעבי.</span></label>
     <label class="consent"><input type="checkbox" id="lf_terms"><span>קראתי ואני מסכים/ה ל<a href="terms/" target="_blank" rel="noopener">תקנון</a> ול<a href="privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
-    <button type="button" class="form-submit" id="lf_submit" onclick="submitLead()" disabled="">אנחנו רוצים להיות מוכנים כלכלית · 3 תשלומים של 66 ₪</button>
+    <button type="button" class="form-submit" id="lf_submit" onclick="submitLead()" disabled="">אנחנו רוצים להיות מוכנים כלכלית · 3 תשלומים של 99 ₪</button>
     <div class="form-hint" id="lf_hint">ממלאים את הפרטים ומסמנים את שני האישורים, והכפתור נדלק</div>
    </form>
   </div>
@@ -1028,6 +1127,10 @@ body { padding-bottom: 92px; }
    <details class="faq-item">
     <summary>מה ההבדל בין הקורס לליווי האישי? <span class="faq-q-icon">+</span></summary>
     <div class="faq-a">הקורס נותן לכם את כל הדרך לעשות זאת בעצמכם, בקצב שלכם. בליווי האישי אני איתכם, מתאימה הכל אישית וצועדת יחד אתכם.</div>
+   </details>
+   <details class="faq-item">
+    <summary>ואם אתחיל ואגלה שזה לא בשבילי? <span class="faq-q-icon">+</span></summary>
+    <div class="faq-a">יש 14 יום החזר מלא. כותבים לי, ומקבלים את כל הכסף בחזרה. בלי טפסים ובלי שאלות.</div>
    </details>
    <details class="faq-item">
     <summary>איך מקבלים את הקורס? <span class="faq-q-icon">+</span></summary>
@@ -1318,13 +1421,42 @@ function submitLead() {
   email: document.getElementById('lf_email').value.trim()
  };
  captureBuyer(lead);
- try { if (window.fbq) fbq('track','InitiateCheckout',{value:197,currency:'ILS',content_name:'mochanim-kalkalit-lelida'}); } catch (e) {}
+ try { if (window.fbq) fbq('track','InitiateCheckout',{value:297,currency:'ILS',content_name:'mochanim-kalkalit-lelida'}); } catch (e) {}
  const btn = document.getElementById('lf_submit');
  if (btn) { btn.disabled = true; btn.textContent = 'רק רגע, מעבירים אתכם לתשלום...'; }
  location.href = GROW_URL;
 }
 </script>
 
+
+<script>
+(function(){
+ var top = document.getElementById('top'), sc = document.querySelector('.sticky-cta');
+ if (!top || !sc || !('IntersectionObserver' in window)) return;
+ new IntersectionObserver(function(en){ en.forEach(function(e){ sc.classList.toggle('hide-on-top', e.isIntersecting); }); }, { threshold: 0.15 }).observe(top);
+})();
+</script>
+<!-- מדידת גלילה (11.12.26): כמה עמוק קוראים, ומי מגיע/ה לסקשן המחיר. אירועים מותאמים בפיקסל, נשלחים פעם אחת לכל סף. -->
+<script>
+(function(){
+ var sent = {};
+ function send(name, params){ try { if (window.fbq) fbq('trackCustom', name, params || {}); } catch(e){} }
+ function onScroll(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  if (h <= 0) return;
+  var pct = (window.scrollY / h) * 100;
+  [25,50,75,90].forEach(function(s){ if (pct >= s && !sent[s]) { sent[s] = 1; send('ScrollDepth', {percent: s}); } });
+ }
+ window.addEventListener('scroll', onScroll, { passive: true });
+ var join = document.getElementById('join');
+ if (join && 'IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(en){
+   en.forEach(function(e){ if (e.isIntersecting) { send('ViewOffer', {value: 297, currency: 'ILS'}); io.disconnect(); } });
+  }, { threshold: 0.25 });
+  io.observe(join);
+ }
+})();
+</script>
 <!-- ═══ רכיב נגישות RichLife - מוטמע בשני הדפים (מכר + תודה). עצמאי, בלי תלות חיצונית. ═══ -->
 <style>
 /* כפתור + תפריט נגישות */
@@ -1414,7 +1546,7 @@ html.a11y-cursor, html.a11y-cursor * { cursor: url('data:image/svg+xml;utf8,<svg
 .j-bonus .jb-gift{margin-top:18px;padding-top:15px;border-top:1px solid rgba(201,154,95,.28);
  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;
  font-size:clamp(15px,1.7vw,17px);color:#4a5a4f;font-weight:600}
-.j-bonus .jb-gift s{color:#9a8f80;text-decoration-thickness:2px}
+.j-bonus .jb-gift s{color:#6e6456;text-decoration-thickness:2px}
 .j-bonus .jb-free{color:#2f4036;font-weight:900;background:rgba(201,154,95,.16);
  border-radius:999px;padding:5px 14px}
 

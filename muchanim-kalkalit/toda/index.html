@@ -37,7 +37,7 @@ fbq('track', 'PageView');
   if (!fromGrow && !txn && q.get('paid') !== '1') return;  /* הגיעו מדף אחר באתר - לא רכישה */
   var key = 'rl_purchase_' + (txn || 'lida');
   try { if (localStorage.getItem(key)) return; } catch (e) {}
-  var amount = parseFloat(q.get('amount') || q.get('sum') || '') || 197;
+  var amount = parseFloat(q.get('amount') || q.get('sum') || '') || 297;
   fbq('track', 'Purchase', {value: amount, currency: 'ILS'},
       txn ? {eventID: txn} : undefined);        /* מזהה עסקה = מטא מאחדת כפילויות */
   try { localStorage.setItem(key, '1'); } catch (e) {}
