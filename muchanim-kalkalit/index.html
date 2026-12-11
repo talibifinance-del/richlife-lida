@@ -560,7 +560,7 @@ body { padding-bottom: 92px; }
 .j-goal summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; margin-bottom: 0 !important; }
 .j-goal summary::-webkit-details-marker { display: none; }
 .j-goal .g-plus { font-size: 18px; transition: transform .25s; }
-.j-goal[open] .g-plus { transform: rotate(45deg); }
+.j-goal[open] .g-plus { transform: rotate(180deg); }
 .j-goal[open] summary { margin-bottom: 6px !important; }
 .j-goal { padding: 11px 18px; }
 .proof-lead { text-align: center; font-weight: 900; font-size: clamp(22px,2.8vw,32px); line-height: 1.3; color: var(--ink); margin: 0 auto 26px; max-width: 760px; }
@@ -592,10 +592,58 @@ body { padding-bottom: 92px; }
   .fit-col.no.open .fit-list { display: block; }
   .fit-col.no .fit-h3 { cursor: pointer; margin-bottom: 0; }
   .fit-col.no.open .fit-h3 { margin-bottom: 14px; }
-  .fit-col.no .fit-h3::after { content: ' +'; }
-  .fit-col.no.open .fit-h3::after { content: ' −'; }
+  .fit-col.no .fit-h3::after { content: ' ⌄'; }
+  .fit-col.no.open .fit-h3::after { content: ' ⌃'; }
 }
 @media (min-width: 881px) { .does-card .d-more { display: none; } }
+/* ===== "היי, אני טלי" בסגנון דף הליווי (11.12.26) ===== */
+/* bio: readable layout */
+.about-intro p { font-size: clamp(16.5px,1.8vw,18.5px); line-height: 1.85; color: var(--ink-soft); margin-bottom: 16px; }
+.about-intro .about-lead { font-size: clamp(19px,2.2vw,23px); line-height: 1.6; color: var(--ink); }
+.about-intro .about-lead strong { font-weight: 800; }
+.about-creds { display: flex; flex-direction: column; gap: 6px; background: rgba(var(--pine-rgb),.07); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; font-weight: 700; color: var(--pine-deep); font-size: 16.5px; }
+.about-creds .cred-ic { margin-inline-end: 6px; }
+.about-creds .cred-note { font-weight: 400; font-size: 15px; color: var(--ink-soft); }
+.about-intro .about-pull { font-size: clamp(18px,2vw,21px); font-weight: 700; color: var(--ink); line-height: 1.6; border-inline-start: 4px solid var(--pine); padding-inline-start: 16px; margin-top: 22px; }
+.bio-tl-title { font-weight: 900; font-size: clamp(22px,2.6vw,30px); color: var(--ink); margin: 64px 0 26px; }
+.bio-tl { list-style: none; margin: 0; padding: 0; position: relative; max-width: 760px; }
+.bio-tl::before { content: ''; position: absolute; top: 8px; bottom: 8px; inset-inline-start: 7px; width: 2px; background: rgba(var(--pine-rgb),.25); }
+.bio-tl li { position: relative; padding-inline-start: 38px; margin-bottom: 30px; }
+.bio-tl li::before { content: ''; position: absolute; inset-inline-start: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 3px solid var(--pine); }
+.tl-when { font-weight: 800; font-size: 15px; color: var(--pine-deep); margin-bottom: 6px; }
+.bio-tl li p { font-size: clamp(16.5px,1.8vw,18px); line-height: 1.85; color: var(--ink-soft); margin: 0; }
+.bio-tl li p strong { color: var(--ink); }
+.bio-tl .tl-aside { margin-top: 12px; font-size: 15.5px; line-height: 1.75; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.bio-tl .tl-now { background: #fff; border: 1px solid rgba(var(--pine-rgb),.3); border-radius: 18px; padding: 22px 22px 22px 22px; padding-inline-start: 38px; box-shadow: 0 10px 30px rgba(30,43,37,.06); }
+.bio-tl .tl-now::before { background: var(--pine); top: 26px; inset-inline-start: -1px; }
+.now-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 8px 0 14px; }
+.ns { background: rgba(var(--pine-rgb),.06); border-radius: 12px; padding: 12px 8px; text-align: center; }
+.ns b { display: block; font-size: clamp(20px,2.4vw,26px); font-weight: 900; color: var(--pine-deep); line-height: 1.2; }
+.ns .ns-pre { margin: 0 0 2px; font-weight: 700; }
+.ns span { display: block; font-size: 13px; color: var(--ink-soft); line-height: 1.4; margin-top: 4px; }
+.about-close { max-width: 760px; font-size: clamp(18px,2vw,21px); font-weight: 600; color: var(--ink); line-height: 1.75; margin: 10px 0 12px; }
+@media (max-width: 700px) { .now-stats { grid-template-columns: repeat(2,1fr); } .bio-tl .tl-now { padding-inline-start: 34px; } .fit-note { padding: 22px 18px; } }
+
+/* proof photos inside the bio timeline */
+.tl-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin-top: 14px; max-width: 560px; }
+.tl-photos figure { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 5; background: #dfe8e6; box-shadow: 0 6px 16px rgba(30,43,37,.10); }
+.tl-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tl-photos:has(figure:only-child) { max-width: 260px; }
+.tl-photos:has(figure:only-child) figure { aspect-ratio: 4 / 3; }
+.tl-cap { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+/* folded extras (journey details, date story) */
+.j-more, .tl-more { margin-top: 10px; }
+.j-more > summary, .tl-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--pine-deep); padding: 6px 0; }
+.j-more > summary::-webkit-details-marker, .tl-more > summary::-webkit-details-marker { display: none; }
+.j-more > summary::after, .tl-more > summary::after { content: '⌄'; font-size: 16px; line-height: 1; transition: transform .25s; transform: translateY(-3px); }
+.j-more[open] > summary::after, .tl-more[open] > summary::after { transform: rotate(180deg) translateY(-2px); }
+.j-more[open] > summary { margin-bottom: 6px; }
+.tl-more .tl-aside { margin-top: 6px; }
+
+/* 6.12: age-25 bar + trips strip */
+.tl-photos.trips { display: flex; gap: 10px; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.tl-photos.trips figure { position: relative; flex: 0 0 clamp(150px, 26%, 190px); scroll-snap-align: start; }
+.tl-photos.trips figcaption { position: absolute; bottom: 8px; inset-inline-start: 8px; background: rgba(255,255,255,.92); color: var(--pine-deep); font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 100px; }
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
 .sticky-cta.hide-on-top a { pointer-events: none; }
@@ -823,7 +871,7 @@ body { padding-bottom: 92px; }
      <li><span class="neg">מה עלול לחתוך לך את דמי הלידה בחצי</span>, ואיך לוודא שזה לא קורה לך?</li>
      <li>אילו בדיקות שווה לעשות <span style="color: rgb(62, 84, 72); font-weight: 800;">לפני הכניסה להריון?</span></li>
     </ul>
-    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">⌄</span></summary>
      <p>לא תגלו בדיעבד שהפסדתם אלפי שקלים רק כי פעלתם חודש מאוחר מדי.</p>
     </details>
    </div>
@@ -842,7 +890,7 @@ body { padding-bottom: 92px; }
      <li>ואיך קונים לו את מה שרצינו, <strong>בלי לאכול את הכסף של החודשים בבית</strong>?</li>
      
     </ul>
-    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">⌄</span></summary>
      <p>הכסף ילך בדיוק למה שחשוב לכם, וכל שקל שמגיע לכם יחזור לחשבון במקום להישאר על הרצפה.</p>
     </details>
    </div>
@@ -861,7 +909,7 @@ body { padding-bottom: 92px; }
      <li>איפה שמים את הכסף הזה, <span class="neg">שלא ייגמר בדרך</span> בלי ששמנו לב?</li>
      
     </ul>
-    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">⌄</span></summary>
      <p>במקום לקוות שנסתדר, יהיה לכם סכום שמחכה בצד, ואתם אלה שתחליטו כמה זמן היא נשארת אתכם בבית.</p>
     </details>
    </div>
@@ -888,7 +936,7 @@ body { padding-bottom: 92px; }
      <div class="vb-num"><span class="cu" data-to="100000">0</span> - <span class="cu" data-to="200000">0</span><span class="cur">₪</span></div>
      <p>שישתחררו איתו מהצבא. במקום להשקיע רק בעגלה, אתם משקיעים בתשתית שמלווה אותם לכל החיים.</p>
     </div>
-    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">⌄</span></summary>
      <p>בזמן שאתם עסוקים בלהיות הורים, הדברים שקובעים את העתיד שלו כבר סודרו, ואתם לא תגלו בעוד עשר שנים שפספסתם.</p>
     </details>
    </div>
@@ -1133,25 +1181,39 @@ body { padding-bottom: 92px; }
   <h2 class="light-h2">אם עוד לא הכרנו, <span class="orange">היי, אני טלי.</span></h2>
   <div class="about-grid">
    <div class="about-photo-card fadeup-ready"><img src="images/tali-dog.jpg" alt="טלי בנימינוב שרעבי בהיריון, עם הכלב שלה" loading="lazy"></div>
-   <div class="about-text">
-    <p>ב-3 השנים האחרונות אני מלווה זוגות ויחידים לשליטה טובה יותר בכסף, חיסכון, השקעות וצמיחה כלכלית. למדתי ייעוץ כלכלי, ייעוץ משכנתאות וגם NLP Master, כי מבחינתי כסף הוא אף פעם לא רק מספרים באקסל. הוא גם פחדים, הרגלים ואמונות מהבית.</p>
-    <p>לימדתי חינוך פיננסי בבתי ספר מכיתה ד' ועד י"א, הרציתי מול צעירים בסיכון, וליוויתי רווקים, זוגות ומשפחות מגיל 19 ועד 54. שם למדתי לקחת מושגים שנשמעים מסובכים, ולהסביר אותם בשפה פשוטה שכל אחד ואחת מבינים, גם בלי שום רקע.</p>
-    <p>גם הסיפור האישי שלי עם כסף התחיל ממקום לא פשוט. יחד עם דרור, בעלי, בנינו לעצמנו דרך כלכלית אחרת: חסכנו, למדנו, השקענו וקיבלנו החלטות אמיצות. <strong>היום, בגיל 27, יש לנו נכסים והשקעות בשווי מעל 1.7 מיליון ש"ח, 5 השקעות נדל"ן (3 בארץ ו-2 בחו"ל) ותיק בשוק ההון. בלי ירושה, בלי לזכות בלוטו.</strong></p>
-    <p>את הקורס הזה יצרתי כי אני רואה יותר מדי זוגות מגלים את המספרים תוך כדי, בדיוק ברגע שהם הכי צריכים שקט. מגיע לכם להיכנס להורות עם תוכנית, ולתת לבייבי שלכם נקודת פתיחה אמיתית.</p>
-    <div class="about-sign">טלי, RichLife</div>
+   <div class="about-intro">
+    <p class="about-lead"><strong>כבר 3 שנים שאני מלווה זוגות ויחידים לשליטה מלאה בכסף ולצמיחה כלכלית.</strong></p>
+    <div class="about-creds"><span class="cred-ic" aria-hidden="true">🎓</span>למדתי ייעוץ כלכלי, ייעוץ משכנתאות וגם NLP Master<span class="cred-note">(כי תכל'ס, להתנהל כלכלית זה רגשי הרבה יותר מלכתוב מספרים באקסל).</span></div>
+    <p>במהלך התקופה שלי כיועצת כלכלית לימדתי חינוך פיננסי בבתי ספר מכיתה ד' עד כיתה ט', הרציתי מול צעירים בסיכון, וליוויתי רווקים, זוגות ומשפחות מגיל 19 ועד 54: מאנשים שהיו להם מינוסים וחובות, ועד אנשים עם חלומות גדולים ושאיפות להשקעות ולהכנסה פסיבית.</p>
+    <p class="about-pull">וגיליתי שהאנשים שאפשר לעזור להם הכי הרבה הם דווקא הצעירים, לפני שהם מתחתנים, מביאים ילדים, מתחייבים למשכנתא, מטרנה ומעון.</p>
    </div>
   </div>
 
-  <div class="about-collages">
-   <div class="collage-card fadeup-ready" style="--delay:0s">
-    <img src="images/contracts-collage.jpg" alt="חתימות אמיתיות על הסכמי השקעות נדל&quot;ן" loading="lazy">
-    <div class="collage-caption">הרגעים האמיתיים: חתימות על עסקאות הנדל"ן שלנו</div>
-   </div>
-   <div class="collage-card fadeup-ready" style="--delay:.1s">
-    <img src="images/travels-collage.jpg" alt="טלי ודרור מטיילים בעולם" loading="lazy">
-    <div class="collage-caption">והחיים שהתנהלות נכונה מאפשרת</div>
-   </div>
-  </div>
+  <h3 class="bio-tl-title">איך הגעתי לכאן</h3>
+  <ol class="bio-tl">
+   <li class="fadeup-ready"><div class="tl-when">הבית שגדלתי בו</div><p>נולדתי לבית של מחסור וחרדה כלכלית, לעולים חדשים שנאבקו לסגור חודש כשהתחילו מאפס במדינה חדשה, והאמונות האלה ליוו אותי שנים!</p></li>
+   <li class="fadeup-ready"><div class="tl-when">הצבא</div><p>בעקבות משבר משפחתי בזמן הצבא כבר הבנתי שאף אחד לא ידאג לי, והתחלתי לחסוך 50% מהשכר עוד לפני שהבנתי בכלל מה זה השקעות.</p></li>
+   <li class="fadeup-ready"><div class="tl-when">בגיל צעיר</div><p>בגיל צעיר איבדתי גם את אבא וגם את אחי (ואם עלה לכם בראש ירושה, לא, לא הייתה... אנשים בוגרים שאני יכולה לסמוך עליהם? גם לא). זאת הייתה תקופה שבה החיים לימדו אותי שאי אפשר לבנות עתיד על "יהיה בסדר", ואני חייבת לייצר אותו.</p></li>
+   <li class="fadeup-ready"><div class="tl-when">דרור</div><p>עם דרור, שאז היה בן הזוג שלי והיום בעלי, התחלנו לבנות את העתיד שלנו דרך מטרה משותפת וברורה: <strong>אנחנו רוצים לצאת לחופש כלכלי!</strong></p><details class="tl-more"><summary>לקרוא את הסיפור על הדייט 💬</summary><p class="tl-aside">(אני זוכרת דייט שבו ישבנו וחישבנו מה הסכום שאנחנו צריכים להגיע אליו כדי להגשים את המטרה הזאת בגיל יחסית צעיר, והבנו שאנחנו חייבים לפעול אחרת ממה שהסביבה שלנו פועלת, בצורה קיצונית! אז הגענו למספר הזה, הבנו מה המטרה והתחלנו לרוץ על זה: יצרנו חיסכון אגרסיבי שלא משנה מה קורה לא נוגעים בו, לקחנו מינופים חכמים והשקענו במקומות לא טריוויאליים.)</p></details>
+    <div class="tl-photos"><figure><img src="images/life/trip-lake.jpg" alt="טלי ודרור ליד אגם" loading="lazy"></figure></div><div class="tl-cap">טלי ודרור</div>
+   </li>
+   <li class="fadeup-ready"><div class="tl-when">2021 · בת 22.5</div><p>נכנסנו לעסקת הנדל"ן הראשונה שלנו ב-2021, כשהייתי בת 22.5, ולמדנו להתקדם כלכלית וגם ליהנות מהחיים, כי הבנו שזה הולך לקחת תהליך של כמה שנים (אין מה לעשות, אם אין לכם ירושה, מזל בלוטו או רצון לגנוב ולרמות, זאת הדרך).</p>
+    <div class="tl-photos"><figure><img src="images/life/sign-1.jpg" alt="טלי במדים ודרור חותמים על הסכם השקעת נדל"ן" loading="lazy"></figure><figure><img src="images/life/sign-2.jpg" alt="טלי ודרור מחזיקים הסכם חתום" loading="lazy"></figure><figure><img src="images/life/sign-3.jpg" alt="טלי ודרור חותמים על הסכם" loading="lazy"></figure></div><div class="tl-cap">רגעים אמיתיים: חתימות על עסקאות הנדל"ן שלנו</div>
+   </li>
+   <li class="fadeup-ready tl-now"><div class="tl-when">היום · בת 28</div>
+    <div class="now-stats">
+     <div class="ns"><span class="ns-pre">מעל</span><b>1.8M ₪</b><span>שווי הנכסים</span></div>
+     <div class="ns"><b>3</b><span>השקעות נדל"ן בארץ</span></div>
+     <div class="ns"><b>2</b><span>השקעות נדל"ן בחו"ל</span></div>
+     <div class="ns"><b>📈</b><span>תיק השקעות בשוק ההון</span></div>
+    </div>
+    <p><strong>וכל זה בזמן שאנחנו טסים ומטיילים בעולם. בלי ירושה ובלי לזכות בלוטו, רק מהתנהלות כלכלית נכונה והשקעות.</strong></p>
+   
+    <div class="tl-photos trips" tabindex="0" aria-label="תמונות מטיולים, אפשר לגלול לצדדים"><figure><img src="images/life/tml-selfie.jpg" alt="טלי ודרור בסלפי בפסטיבל טומורולנד בבלגיה" loading="lazy"><figcaption>טומורולנד 2025</figcaption></figure><figure><img src="images/life/thai-swing.jpg" alt="טלי על נדנדה בחוף טרופי בתאילנד" loading="lazy"><figcaption>תאילנד 2025</figcaption></figure><figure><img src="images/life/swiss-lake.jpg" alt="טלי ודרור מחובקים מול אגם והרים בשווייץ" loading="lazy"><figcaption>שווייץ 2024</figcaption></figure><figure><img src="images/life/amsterdam-canal.jpg" alt="טלי ודרור על גשר מעל תעלה באמסטרדם" loading="lazy"><figcaption>אמסטרדם 2023</figcaption></figure><figure><img src="images/life/italy-car.jpg" alt="טלי ודרור ליד מכונית רטרו מול חוף אמלפי באיטליה" loading="lazy"><figcaption>איטליה 2022</figcaption></figure><figure><img src="images/life/rhodes-sunset.jpg" alt="טלי ודרור מחובקים במרפסת מול שקיעה ברודוס" loading="lazy"><figcaption>רודוס 2021</figcaption></figure><figure><img src="images/life/tml-sunset.jpg" alt="טלי ודרור מחובקים בשקיעה בטומורולנד" loading="lazy"><figcaption>טומורולנד 2025</figcaption></figure></div><div class="tl-cap">והחיים שהתנהלות נכונה מאפשרת</div>
+   </li>
+  </ol>
+  <p class="about-close">את הקורס הזה יצרתי כי אני רואה יותר מדי זוגות מגלים את המספרים תוך כדי, בדיוק ברגע שהם הכי צריכים שקט. מגיע לכם להיכנס להורות עם תוכנית, ולתת לבייבי שלכם נקודת פתיחה אמיתית.</p>
+  <div class="about-sign">טלי, RichLife</div>
  </div>
 </section>
 
@@ -1500,7 +1562,7 @@ function submitLead() {
 <script>
 document.querySelectorAll('.bonus-grid .bonus-card').forEach(function(c){
  var h=c.querySelector('.b-h3'); if(!h) return;
- var m=document.createElement('span'); m.className='b-more'; m.textContent='מה הוא עושה? +'; h.insertAdjacentElement('afterend', m);
+ var m=document.createElement('span'); m.className='b-more'; m.textContent='מה הוא עושה? ⌄'; h.insertAdjacentElement('afterend', m);
  c.setAttribute('role','button'); c.setAttribute('tabindex','0'); c.setAttribute('aria-expanded','false');
  function tg(){ var o=c.classList.toggle('open'); c.setAttribute('aria-expanded', o?'true':'false'); }
  c.addEventListener('click', tg);
@@ -1517,7 +1579,7 @@ document.querySelectorAll('.bonus-grid .bonus-card').forEach(function(c){
  }
  document.querySelectorAll('.does-card').forEach(function(c){
   var h=c.querySelector('.does-h3'); if(!h) return;
-  var m=document.createElement('span'); m.className='d-more'; m.textContent='+'; h.insertAdjacentElement('afterend', m);
+  var m=document.createElement('span'); m.className='d-more'; m.textContent='לקרוא עוד ⌄'; h.insertAdjacentElement('afterend', m);
   toggler(c, c);
  });
  var no=document.querySelector('.fit-col.no'); if (no) toggler(no, no.querySelector('.fit-h3'));
