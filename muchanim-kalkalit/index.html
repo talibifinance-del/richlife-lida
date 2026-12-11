@@ -943,21 +943,6 @@ body { padding-bottom: 92px; }
    </div>
   </div>
 
-  <div class="shifts-title">ובשורה התחתונה:</div>
-  <div class="shifts-table">
-   <div class="sh-head out">היום</div>
-   <div class="sh-head in">אחרי הקורס</div>
-   <div class="sc-out">חוזרים לעבודה בלחץ אחרי 15 שבועות כי "נגמר הכסף"</div>
-   <div class="sc-in">יודעים בדיוק איך לממן את החודשים הנוספים בבית</div>
-   <div class="sc-out">החזרים מקופת חולים ומביטוחים שנשארים על הרצפה</div>
-   <div class="sc-in">כל שקל שמגיע לכם חוזר אליכם</div>
-   <div class="sc-out">קונים ציוד יקר ומיותר, עם רגשות אשם</div>
-   <div class="sc-in">רשימה ממוקדת ותקציב ידוע מראש, בלי חרטות</div>
-   <div class="sc-out">הכסף הוא מקור למריבות ולמתחים בזוגיות</div>
-   <div class="sc-in">שפה משותפת ומטרה ששניכם רתומים אליה</div>
-   <div class="sc-out">אין מושג איך בונים עתיד כלכלי לילד/ה</div>
-   <div class="sc-in">הבייבי כבר בדרך לעצמאות כלכלית</div>
-  </div>
  </div>
 </section>
 
@@ -1363,6 +1348,10 @@ body { padding-bottom: 92px; }
   });
  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
  document.querySelectorAll('.fadeup-ready').forEach(function(el) { obs.observe(el); });
+ /* גיבוי: בגלילה מהירה האנימציה יכולה לדלג. כל מה שכבר נכנס למסך או עבר אותו - מוצג */
+ function sweep(){ var vh=window.innerHeight; document.querySelectorAll('.fadeup-ready:not(.fadeup-done)').forEach(function(el){ if (el.getBoundingClientRect().top < vh) { el.classList.add('fadeup-done'); obs.unobserve(el); } }); }
+ var tmr=null; window.addEventListener('scroll', function(){ if (tmr) return; tmr=setTimeout(function(){ tmr=null; sweep(); }, 150); }, { passive: true });
+ window.addEventListener('load', sweep);
 })();
 
 /* ===== 6. CURSOR GLOW (סקשנים כהים בלבד) ===== */
