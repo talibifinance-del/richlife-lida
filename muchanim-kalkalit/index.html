@@ -557,6 +557,12 @@ body { padding-bottom: 92px; }
   .mid-cta .top-cta { display: block; width: 100%; }
 }
 .proof-tight { padding-top: 10px; padding-bottom: 56px; }
+.j-goal summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; margin-bottom: 0 !important; }
+.j-goal summary::-webkit-details-marker { display: none; }
+.j-goal .g-plus { font-size: 18px; transition: transform .25s; }
+.j-goal[open] .g-plus { transform: rotate(45deg); }
+.j-goal[open] summary { margin-bottom: 6px !important; }
+.j-goal { padding: 11px 18px; }
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
 .sticky-cta.hide-on-top a { pointer-events: none; }
@@ -784,9 +790,9 @@ body { padding-bottom: 92px; }
      <li><span class="neg">מה עלול לחתוך לך את דמי הלידה בחצי</span>, ואיך לוודא שזה לא קורה לך?</li>
      <li>אילו בדיקות שווה לעשות <span style="color: rgb(62, 84, 72); font-weight: 800;">לפני הכניסה להריון?</span></li>
     </ul>
-    <div class="j-goal"><span class="g-label">המטרה היא ש:</span>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
      <p>לא תגלו בדיעבד שהפסדתם אלפי שקלים רק כי פעלתם חודש מאוחר מדי.</p>
-    </div>
+    </details>
    </div>
   </div>
 
@@ -803,9 +809,9 @@ body { padding-bottom: 92px; }
      <li>ואיך קונים לו את מה שרצינו, <strong>בלי לאכול את הכסף של החודשים בבית</strong>?</li>
      
     </ul>
-    <div class="j-goal"><span class="g-label">המטרה היא ש:</span>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
      <p>הכסף ילך בדיוק למה שחשוב לכם, וכל שקל שמגיע לכם יחזור לחשבון במקום להישאר על הרצפה.</p>
-    </div>
+    </details>
    </div>
   </div>
 
@@ -822,9 +828,9 @@ body { padding-bottom: 92px; }
      <li>איפה שמים את הכסף הזה, <span class="neg">שלא ייגמר בדרך</span> בלי ששמנו לב?</li>
      
     </ul>
-    <div class="j-goal"><span class="g-label">המטרה היא ש:</span>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
      <p>במקום לקוות שנסתדר, יהיה לכם סכום שמחכה בצד, ואתם אלה שתחליטו כמה זמן היא נשארת אתכם בבית.</p>
-    </div>
+    </details>
    </div>
   </div>
 
@@ -849,9 +855,9 @@ body { padding-bottom: 92px; }
      <div class="vb-num"><span class="cu" data-to="100000">0</span> - <span class="cu" data-to="200000">0</span><span class="cur">₪</span></div>
      <p>שישתחררו איתו מהצבא. במקום להשקיע רק בעגלה, אתם משקיעים בתשתית שמלווה אותם לכל החיים.</p>
     </div>
-    <div class="j-goal"><span class="g-label">המטרה היא ש:</span>
+    <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">+</span></summary>
      <p>בזמן שאתם עסוקים בלהיות הורים, הדברים שקובעים את העתיד שלו כבר סודרו, ואתם לא תגלו בעוד עשר שנים שפספסתם.</p>
-    </div>
+    </details>
    </div>
   </div>
  <div class="j-bonus">
