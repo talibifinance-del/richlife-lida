@@ -658,6 +658,17 @@ body { padding-bottom: 92px; }
 #solution > .light-wrap { padding-top: 44px; }
 @media (max-width: 880px) { #story-section { padding-bottom: 16px !important; } .scroll-invite { padding: 6px 20px 12px; } #solution > .light-wrap { padding-top: 32px; } }
 
+/* מחשבונים בקטן: שורה אחת לכל כלי, חץ לפתיחה (13.12.26) */
+.bonus-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 8px !important; max-width: 980px; }
+.bonus-grid .bonus-card { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 11px 14px 11px 36px !important; border-radius: 12px; }
+.bonus-grid .bonus-card:hover { transform: none; }
+.bonus-grid .bonus-card .stage-emoji { display: inline-block !important; font-size: 17px; margin: 0 !important; }
+.bonus-grid .bonus-card .b-h3 { flex: 1; min-width: 0; margin: 0 !important; font-size: 14.5px !important; font-weight: 700; line-height: 1.35; }
+.bonus-grid .bonus-card .b-text { flex-basis: 100%; font-size: 13.5px; margin-top: 2px !important; }
+.bonus-grid .bonus-card .b-more { position: absolute; left: 13px; top: 11px; margin: 0 !important; font-size: 15px !important; transition: transform .25s; display: inline-block !important; }
+.bonus-grid .bonus-card.open .b-more { transform: rotate(180deg); }
+@media (max-width: 880px) { .bonus-grid { grid-template-columns: 1fr !important; gap: 6px !important; } .bonus-grid .bonus-card { padding: 10px 13px 10px 34px !important; } }
+
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
 .sticky-cta.hide-on-top a { pointer-events: none; }
@@ -1040,48 +1051,48 @@ body { padding-bottom: 92px; }
   <p class="how-intro">כי ידע בלי כלים נשאר בראש. בכל שלב במסע מחכה לכם הכלי שעושה את העבודה בפועל: ממלאים את המספרים שלכם, ומקבלים תשובה. בלי אקסלים, בלי לנחש.</p>
 
   <div class="bonus-grid">
-   <div class="bonus-card b-wide fadeup-ready" style="--delay:0s">
-    <span class="stage-emoji">💬</span><div class="b-tag">כלי עבודה</div>
+   <div class="bonus-card fadeup-ready" style="--delay:0s">
+    <span class="stage-emoji">💬</span>
     <div class="b-h3">המפה הזוגית</div>
     <div class="b-text">איך מדברים על כסף בזוגיות בלי שזה יהפוך לוויכוח, ומה באמת עומד מאחורי כל צעד שאתם מחליטים עליו יחד.</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:0s">
-    <span class="stage-emoji">👶</span><div class="b-tag">מחשבון</div>
-    <div class="b-h3">דמי לידה ומענק</div>
+    <span class="stage-emoji">👶</span>
+    <div class="b-h3">מחשבון דמי לידה ומענק</div>
     <div class="b-text">כמה כסף ייכנס לכם בפועל בחודשים שאת בבית?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
-    <span class="stage-emoji">🍼</span><div class="b-tag">מחשבון</div>
-    <div class="b-h3">תכנון כלכלי לחופשת הלידה</div>
+    <span class="stage-emoji">🍼</span>
+    <div class="b-h3">מחשבון תכנון חופשת הלידה</div>
     <div class="b-text">זה המחשבון שעונה על השאלה הגדולה: כמה חודשים תוכלי להישאר בבית, וכמה צריך להתחיל להפריש כל חודש כדי להאריך אותה?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.12s">
-    <span class="stage-emoji">📊</span><div class="b-tag">מחשבון</div>
-    <div class="b-h3">כמה עולה חודש עם תינוק</div>
+    <span class="stage-emoji">📊</span>
+    <div class="b-h3">מחשבון כמה עולה חודש עם תינוק</div>
     <div class="b-text">כמה באמת יוצא כל חודש כשהבייבי כבר כאן? שתוכלו להיות מוכנים ליום שאחרי</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:0s">
-    <span class="stage-emoji">💎</span><div class="b-tag">מפת הזכויות</div>
-    <div class="b-h3">מפת זכויות מלא&nbsp;</div>
+    <span class="stage-emoji">💎</span>
+    <div class="b-h3">מפת הזכויות המלאה</div>
     <div class="b-text">כל ההטבות הזכויות וההחזרים פרוסים על ציר הזמן: לפני ההריון, במהלך ההריון ואחרי הלידה. <br>לכל אחת כתוב מאיפה היא מגיעה, מסל הבריאות, מהביטוח המשלים, מביטוח פרטי או מביטוח לאומי</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
-    <span class="stage-emoji">🧾</span><div class="b-tag">מחשבון</div>
-    <div class="b-h3">מעקב החזרי כספים</div>
+    <span class="stage-emoji">🧾</span>
+    <div class="b-h3">מחשבון מעקב החזרי כספים</div>
     <div class="b-text">עוקבים אחרי הכסף עצמו: כמה שילמתם על כל בדיקה, כמה חזר ומאיפה, וכמה באמת יצא מהכיס?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
-    <span class="stage-emoji">🛒</span><div class="b-tag">מחשבון</div>
-    <div class="b-h3">רשימת קניות ללידה</div>
+    <span class="stage-emoji">🛒</span>
+    <div class="b-h3">מחשבון רשימת קניות ללידה</div>
     <div class="b-text">מה באמת צריך, מה אפשר לבקש כמתנה, ואיפה שווה דווקא כן להוציא?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.18s">
-    <span class="stage-emoji">📈</span><div class="b-tag">מחשבון</div>
+    <span class="stage-emoji">📈</span>
     <div class="b-h3">מחשבון חיסכון לכל ילד</div>
     <div class="b-text">כמה יצטבר לו עד גיל 18 ועד גיל 21, ומה ההבדל אם מכפילים את הפקדת המדינה.</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.12s">
-    <span class="stage-emoji">📖</span><div class="b-tag">ובנוסף</div>
+    <span class="stage-emoji">📖</span>
     <div class="b-h3">חוברת עבודה וסיכום לכל מודול</div>
     <div class="b-text">חוברת שמלווה אתכם מודול-מודול וסיכום לכל שיעור&nbsp;</div>
    </div>
@@ -1568,7 +1579,7 @@ function submitLead() {
 <script>
 document.querySelectorAll('.bonus-grid .bonus-card').forEach(function(c){
  var h=c.querySelector('.b-h3'); if(!h) return;
- var m=document.createElement('span'); m.className='b-more'; m.textContent='מה הוא עושה? ⌄'; h.insertAdjacentElement('afterend', m);
+ var m=document.createElement('span'); m.className='b-more'; m.setAttribute('aria-hidden','true'); m.textContent='⌄'; h.insertAdjacentElement('afterend', m);
  c.setAttribute('role','button'); c.setAttribute('tabindex','0'); c.setAttribute('aria-expanded','false');
  function tg(){ var o=c.classList.toggle('open'); c.setAttribute('aria-expanded', o?'true':'false'); }
  c.addEventListener('click', tg);
