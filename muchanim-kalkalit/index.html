@@ -658,18 +658,18 @@ body { padding-bottom: 92px; }
 #solution > .light-wrap { padding-top: 44px; }
 @media (max-width: 880px) { #story-section { padding-bottom: 16px !important; } .scroll-invite { padding: 6px 20px 12px; } #solution > .light-wrap { padding-top: 32px; } }
 
-/* מחשבונים: תמונה אמיתית של כל כלי, מתחת השם וחץ לפתיחה (13.12.26) */
-.bonus-grid { grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: 12px !important; max-width: 1080px; }
-.bonus-grid .bonus-card:not(:has(.b-shot)) { grid-column: 1 / -1; padding: 12px 14px !important; }
-.bonus-grid .bonus-card { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; padding: 10px 10px 12px !important; border-radius: 16px; }
+/* מחשבונים: שורה קטנה לכל כלי, טלפון זעיר ליד השם וחץ לפתיחה (13.12.26) */
+.bonus-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 8px !important; max-width: 1000px; }
+.bonus-grid .bonus-card { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 7px 12px !important; border-radius: 12px; }
 .bonus-grid .bonus-card:hover { transform: none; }
-.bonus-grid .bonus-card .b-shot { flex-basis: 100%; width: 100%; height: auto; box-sizing: border-box; padding: 12px 29% 0; border-radius: 10px; margin-bottom: 6px; background: radial-gradient(120% 90% at 50% 100%, rgba(var(--sage-rgb),.30), rgba(255,255,255,.05)); }
+.bonus-grid .bonus-card .b-shot { flex: 0 0 40px; width: 40px; height: auto; padding: 0; margin: 0; background: none; border-radius: 0; filter: drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
 .bonus-grid .bonus-card .stage-emoji { display: none !important; }
-.bonus-grid .bonus-card .b-h3 { flex: 1; min-width: 0; margin: 0 4px 0 0 !important; font-size: 15px !important; font-weight: 700; line-height: 1.35; }
-.bonus-grid .bonus-card .b-text { flex-basis: 100%; font-size: 13.5px; margin: 2px 4px 0 !important; }
-.bonus-grid .bonus-card .b-more { position: static; margin: 1px 0 0 4px !important; font-size: 15px !important; transition: transform .25s; display: inline-block !important; }
+.bonus-grid .bonus-card:not(:has(.b-shot)) .stage-emoji { display: inline-block !important; flex: 0 0 40px; text-align: center; font-size: 22px; margin: 0 !important; }
+.bonus-grid .bonus-card .b-h3 { flex: 1; min-width: 0; margin: 0 !important; font-size: 14.5px !important; font-weight: 700; line-height: 1.35; }
+.bonus-grid .bonus-card .b-text { flex-basis: 100%; font-size: 13.5px; margin: 0 0 4px !important; }
+.bonus-grid .bonus-card .b-more { position: static; margin: 0 !important; font-size: 15px !important; transition: transform .25s; display: inline-block !important; }
 .bonus-grid .bonus-card.open .b-more { transform: rotate(180deg); }
-@media (max-width: 880px) { .bonus-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; } .bonus-grid .bonus-card { padding: 7px 7px 10px !important; border-radius: 13px; } .bonus-grid .bonus-card .b-h3 { font-size: 13.5px !important; } .bonus-grid .bonus-card .b-shot { border-radius: 8px; padding: 8px 25% 0; } }
+@media (max-width: 880px) { .bonus-grid { grid-template-columns: 1fr !important; gap: 6px !important; } }
 
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
