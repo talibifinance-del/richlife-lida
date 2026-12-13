@@ -658,16 +658,18 @@ body { padding-bottom: 92px; }
 #solution > .light-wrap { padding-top: 44px; }
 @media (max-width: 880px) { #story-section { padding-bottom: 16px !important; } .scroll-invite { padding: 6px 20px 12px; } #solution > .light-wrap { padding-top: 32px; } }
 
-/* מחשבונים בקטן: שורה אחת לכל כלי, חץ לפתיחה (13.12.26) */
-.bonus-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 8px !important; max-width: 980px; }
-.bonus-grid .bonus-card { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 11px 14px 11px 36px !important; border-radius: 12px; }
+/* מחשבונים: תמונה אמיתית של כל כלי, מתחת השם וחץ לפתיחה (13.12.26) */
+.bonus-grid { grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: 12px !important; max-width: 1080px; }
+.bonus-grid .bonus-card:not(:has(.b-shot)) { grid-column: 1 / -1; padding: 12px 14px !important; }
+.bonus-grid .bonus-card { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; padding: 10px 10px 12px !important; border-radius: 16px; }
 .bonus-grid .bonus-card:hover { transform: none; }
-.bonus-grid .bonus-card .stage-emoji { display: inline-block !important; font-size: 17px; margin: 0 !important; }
-.bonus-grid .bonus-card .b-h3 { flex: 1; min-width: 0; margin: 0 !important; font-size: 14.5px !important; font-weight: 700; line-height: 1.35; }
-.bonus-grid .bonus-card .b-text { flex-basis: 100%; font-size: 13.5px; margin-top: 2px !important; }
-.bonus-grid .bonus-card .b-more { position: absolute; left: 13px; top: 11px; margin: 0 !important; font-size: 15px !important; transition: transform .25s; display: inline-block !important; }
+.bonus-grid .bonus-card .b-shot { flex-basis: 100%; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 6px; background: #eef3ef; }
+.bonus-grid .bonus-card .stage-emoji { display: none !important; }
+.bonus-grid .bonus-card .b-h3 { flex: 1; min-width: 0; margin: 0 4px 0 0 !important; font-size: 15px !important; font-weight: 700; line-height: 1.35; }
+.bonus-grid .bonus-card .b-text { flex-basis: 100%; font-size: 13.5px; margin: 2px 4px 0 !important; }
+.bonus-grid .bonus-card .b-more { position: static; margin: 1px 0 0 4px !important; font-size: 15px !important; transition: transform .25s; display: inline-block !important; }
 .bonus-grid .bonus-card.open .b-more { transform: rotate(180deg); }
-@media (max-width: 880px) { .bonus-grid { grid-template-columns: 1fr !important; gap: 6px !important; } .bonus-grid .bonus-card { padding: 10px 13px 10px 34px !important; } }
+@media (max-width: 880px) { .bonus-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; } .bonus-grid .bonus-card { padding: 7px 7px 10px !important; border-radius: 13px; } .bonus-grid .bonus-card .b-h3 { font-size: 13.5px !important; } .bonus-grid .bonus-card .b-shot { border-radius: 8px; } }
 
 /* הכפתור הצף מוסתר כל עוד המסך הראשון (שיש בו כפתור משלו) על המסך */
 .sticky-cta.hide-on-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
@@ -1052,41 +1054,49 @@ body { padding-bottom: 92px; }
 
   <div class="bonus-grid">
    <div class="bonus-card fadeup-ready" style="--delay:0s">
+    <img class="b-shot" src="images/tools/couples-map.jpg" alt="דוגמה ממפת הכסף הזוגית: לכל אחד מבני הזוג מה כסף מייצג לו ואיך הוא מתנהל" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">💬</span>
     <div class="b-h3">המפה הזוגית</div>
     <div class="b-text">איך מדברים על כסף בזוגיות בלי שזה יהפוך לוויכוח, ומה באמת עומד מאחורי כל צעד שאתם מחליטים עליו יחד.</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:0s">
+    <img class="b-shot" src="images/tools/maternity-allowance.jpg" alt="דוגמה ממחשבון דמי הלידה: 42,000 ש"ח דמי לידה ו-2,103 ש"ח מענק" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">👶</span>
     <div class="b-h3">מחשבון דמי לידה ומענק</div>
     <div class="b-text">כמה כסף ייכנס לכם בפועל בחודשים שאת בבית?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
+    <img class="b-shot" src="images/tools/maternity-leave-plan.jpg" alt="דוגמה ממחשבון תכנון החופשה: כמה להפריש כל חודש וכמה צריך בקופה" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">🍼</span>
     <div class="b-h3">מחשבון תכנון חופשת הלידה</div>
     <div class="b-text">זה המחשבון שעונה על השאלה הגדולה: כמה חודשים תוכלי להישאר בבית, וכמה צריך להתחיל להפריש כל חודש כדי להאריך אותה?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.12s">
+    <img class="b-shot" src="images/tools/monthly-baby-cost.jpg" alt="דוגמה מהמחשבון: עלות חודשית של 2,000 ש"ח עם תינוק" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">📊</span>
     <div class="b-h3">מחשבון כמה עולה חודש עם תינוק</div>
     <div class="b-text">כמה באמת יוצא כל חודש כשהבייבי כבר כאן? שתוכלו להיות מוכנים ליום שאחרי</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:0s">
+    <img class="b-shot" src="images/tools/rights-map.jpg" alt="דוגמה ממפת הזכויות: 5 הטבות לפני ההיריון, 15 במהלכו ו-16 אחרי הלידה" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">💎</span>
     <div class="b-h3">מפת הזכויות המלאה</div>
     <div class="b-text">כל ההטבות הזכויות וההחזרים פרוסים על ציר הזמן: לפני ההריון, במהלך ההריון ואחרי הלידה. <br>לכל אחת כתוב מאיפה היא מגיעה, מסל הבריאות, מהביטוח המשלים, מביטוח פרטי או מביטוח לאומי</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
+    <img class="b-shot" src="images/tools/refund-tracker.jpg" alt="דוגמה ממעקב ההחזרים: כמה שילמתם, כמה חזר וכמה יצא מהכיס" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">🧾</span>
     <div class="b-h3">מחשבון מעקב החזרי כספים</div>
     <div class="b-text">עוקבים אחרי הכסף עצמו: כמה שילמתם על כל בדיקה, כמה חזר ומאיפה, וכמה באמת יצא מהכיס?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
+    <img class="b-shot" src="images/tools/shopping-list.jpg" alt="דוגמה מרשימת הקניות: תקציב, ומה נשאר ממנו" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">🛒</span>
     <div class="b-h3">מחשבון רשימת קניות ללידה</div>
     <div class="b-text">מה באמת צריך, מה אפשר לבקש כמתנה, ואיפה שווה דווקא כן להוציא?</div>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.18s">
+    <img class="b-shot" src="images/tools/child-savings.jpg" alt="דוגמה ממחשבון החיסכון לכל ילד: כמה יצטבר עד גיל 18 ועד גיל 21" width="520" height="390" loading="lazy" decoding="async">
     <span class="stage-emoji">📈</span>
     <div class="b-h3">מחשבון חיסכון לכל ילד</div>
     <div class="b-text">כמה יצטבר לו עד גיל 18 ועד גיל 21, ומה ההבדל אם מכפילים את הפקדת המדינה.</div>
