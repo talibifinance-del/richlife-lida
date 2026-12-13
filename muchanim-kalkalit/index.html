@@ -489,7 +489,14 @@ body { padding-bottom: 92px; }
 .valuebox { margin: 26px 0 4px; padding: 26px 24px; border-radius: 18px; background: linear-gradient(135deg, var(--pine-darker) 0%, var(--pine-deep) 100%); color: var(--on-dark); text-align: center; box-shadow: 0 16px 42px rgba(47,64,54,.28); }
 .valuebox p { font-size: 14.5px; line-height: 1.65; color: rgba(238,244,239,.82); margin: 0; }
 .valuebox .vb-num { font-size: clamp(30px, 5vw, 46px); font-weight: 900; letter-spacing: -.02em; margin: 10px 0 12px; color: #fff; direction: ltr; }
-.valuebox .vb-note { font-size: 12.5px !important; margin-top: 10px !important; color: rgba(238,244,239,.82) !important; }
+.valuebox .vb-age { font-weight: 800; font-size: 15px !important; color: #fff !important; margin-bottom: 14px !important; }
+.vb-compare { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+@media (max-width: 880px) { .valuebox:has(.vb-compare) { padding: 22px 14px; } .vb-col .vb-num { font-size: 25px !important; } .vb-col .vb-lbl { font-size: 13.5px !important; } }
+.vb-col { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 16px 10px 6px; display: flex; flex-direction: column; justify-content: space-between; }
+.vb-col .vb-lbl { font-size: 14px !important; font-weight: 700; line-height: 1.4 !important; color: #fff !important; }
+.vb-col .vb-num { font-size: clamp(26px, 4vw, 40px) !important; margin: 8px 0 !important; }
+.vb-dim .vb-num { color: rgba(238,244,239,.78) !important; }
+.vb-dim { background: transparent; }
 .valuebox .vb-num .cur { font-size: .62em; margin-inline-start: 6px; font-weight: 800; }
 /* טרקוטה כטקסט על רקע בהיר: #c1553f נותן 3.95:1 ונופל בתקן. הגוון הכהה יותר עובר AA (5.1:1)
    ונשאר אותו אדום מותגי. הצורה העגולה/האייקונים ממשיכים ב-#c1553f המקורי. */
@@ -936,10 +943,11 @@ body { padding-bottom: 92px; }
     </ul>
 
     <div class="valuebox">
-     <p>שתי החלטות פשוטות בחיסכון לכל ילד, להכפיל את ההפקדה ולבחור מסלול נכון, ובגיל 21 יכולים לחכות לו עד</p>
-     <div class="vb-num"><span class="cu" data-to="60000">0</span><span class="cur">₪</span></div>
-     <p>בלי ההחלטות האלה, זה בערך 17,000 ₪.</p>
-     <p class="vb-note">הערכה לפי תשואה של 7% בשנה במסלול מנייתי, מול 2% במסלול סולידי. תשואה לא מובטחת.</p>
+     <p class="vb-age">בגיל 21</p>
+     <div class="vb-compare">
+      <div class="vb-col vb-dim"><p class="vb-lbl">לא יודעים מה עושים עם חיסכון לכל ילד</p><div class="vb-num"><span class="cu" data-to="17000">0</span><span class="cur">₪</span></div></div>
+      <div class="vb-col"><p class="vb-lbl">יודעים מה עושים עם חיסכון לכל ילד</p><div class="vb-num"><span class="cu" data-to="60000">0</span><span class="cur">₪</span></div></div>
+     </div>
     </div>
     <details class="j-goal"><summary class="g-label">המטרה של השלב הזה <span class="g-plus" aria-hidden="true">⌄</span></summary>
      <p>בזמן שאתם עסוקים בלהיות הורים, הדברים שקובעים את העתיד שלו כבר סודרו, ואתם לא תגלו בעוד עשר שנים שפספסתם.</p>
@@ -989,7 +997,7 @@ body { padding-bottom: 92px; }
    </div>
    <div class="does-card fadeup-ready" style="--delay:.16s">
     <div class="does-emoji">💸</div>
-    <div class="does-h3">קיבלתם בחזרה אלפי שקלים מהקופה, מהביטוח וממס הכנסה</div>
+    <div class="does-h3">קיבלתם בחזרה אלפי שקלים שמגיעים לכם מהמדינה</div>
     <div class="does-text">ואתם יודעים ממי לבקש קודם, ומתי.</div>
    </div>
    <div class="does-card fadeup-ready" style="--delay:0s">
