@@ -690,6 +690,14 @@ body { padding-bottom: 92px; }
 .guarantee .g-ico { font-size: 26px; line-height: 1; flex-shrink: 0; }
 .guarantee .g-h { font-weight: 800; color: #fff; font-size: 17px; margin-bottom: 4px; }
 .guarantee .g-t { color: var(--on-dark); font-size: 15px; line-height: 1.6; }
+
+/* מחשבונים מפורטים (14.12.26): הפירוט גלוי תמיד, בלי חץ לפתיחה */
+.bonus-grid .bonus-card .b-more { display: none !important; }
+.bonus-grid .bonus-card { cursor: default; align-items: flex-start; padding: 12px 14px !important; }
+.bonus-grid .bonus-card .b-h3 { align-self: center; }
+.b-pts { flex-basis: 100%; list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 5px; }
+.b-pts li { position: relative; padding-right: 20px; font-size: 13.5px; line-height: 1.5; color: var(--on-dark-soft); }
+.b-pts li::before { content: "✓"; position: absolute; right: 0; top: 0; color: var(--sage); font-weight: 800; }
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -1057,54 +1065,54 @@ body { padding-bottom: 92px; }
     <img class="b-shot" src="images/tools/couples-map-phone.webp" alt="דוגמה ממפת הכסף הזוגית: לכל אחד מבני הזוג מה כסף מייצג לו ואיך הוא מתנהל" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">💬</span>
     <div class="b-h3">המפה הזוגית</div>
-    <div class="b-text">איך מדברים על כסף בזוגיות בלי שזה יהפוך לוויכוח, ומה באמת עומד מאחורי כל צעד שאתם מחליטים עליו יחד.</div>
+    <ul class="b-pts"><li>כל אחד מסמן לבד מה כסף מייצג בשבילו: ביטחון, חופש, משפחה, שקט נפשי</li><li>"הגשר שלנו": הסכמים שנותנים מקום לשניכם, כולל סכום חופשי לכל אחד</li><li>מטרה זוגית לשנה הקרובה, והקווים האדומים שלכם</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:0s">
     <img class="b-shot" src="images/tools/maternity-allowance-phone.webp" alt="דוגמה ממחשבון דמי הלידה: 42,000 ש"ח דמי לידה ו-2,103 ש"ח מענק" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">👶</span>
     <div class="b-h3">מחשבון דמי לידה ומענק</div>
-    <div class="b-text">כמה כסף ייכנס לכם בפועל בחודשים שאת בבית?</div>
+    <ul class="b-pts"><li>מכניסים את השכר, ורואים כמה דמי לידה ייכנסו מביטוח לאומי</li><li>כמה מענק לידה מגיע לכם: ילד ראשון, שני, תאומים</li><li>כל הכסף מהמדינה במקום אחד, בלי אתרים מסובכים</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
     <img class="b-shot" src="images/tools/maternity-leave-plan-phone.webp" alt="דוגמה ממחשבון תכנון החופשה: כמה להפריש כל חודש וכמה צריך בקופה" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">🍼</span>
     <div class="b-h3">מחשבון תכנון חופשת הלידה</div>
-    <div class="b-text">זה המחשבון שעונה על השאלה הגדולה: כמה חודשים תוכלי להישאר בבית, וכמה צריך להתחיל להפריש כל חודש כדי להאריך אותה?</div>
+    <ul class="b-pts"><li>כמה צריך שיהיה בצד כדי להישאר בבית כמה שאתם רוצים</li><li>כמה להפריש כל חודש, מהיום ועד הלידה</li><li>כולל דמי הלידה, עזרה מההורים, מה שכבר יש לכם, וחודש נוסף ליתר ביטחון</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.12s">
     <img class="b-shot" src="images/tools/monthly-baby-cost-phone.webp" alt="דוגמה מהמחשבון: עלות חודשית של 2,000 ש"ח עם תינוק" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">📊</span>
     <div class="b-h3">מחשבון כמה עולה חודש עם תינוק</div>
-    <div class="b-text">כמה באמת יוצא כל חודש כשהבייבי כבר כאן? שתוכלו להיות מוכנים ליום שאחרי</div>
+    <ul class="b-pts"><li>ממלאים כמה כל דבר עולה לכם: חיתולים, מזון, מעון ועוד</li><li>רואים את השורה התחתונה, לחודש ולשנה</li><li>שומרים ושולחים לבן/בת הזוג בוואטסאפ</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:0s">
     <img class="b-shot" src="images/tools/rights-map-phone.webp" alt="דוגמה ממפת הזכויות: 5 הטבות לפני ההיריון, 15 במהלכו ו-16 אחרי הלידה" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">💎</span>
     <div class="b-h3">מפת הזכויות המלאה</div>
-    <div class="b-text">כל ההטבות הזכויות וההחזרים פרוסים על ציר הזמן: לפני ההריון, במהלך ההריון ואחרי הלידה. <br>לכל אחת כתוב מאיפה היא מגיעה, מסל הבריאות, מהביטוח המשלים, מביטוח פרטי או מביטוח לאומי</div>
+    <ul class="b-pts"><li>36 הטבות, זכויות והחזרים: 5 לפני ההיריון, 15 במהלכו ו-16 אחרי הלידה</li><li>לכל אחת כתוב מאיפה היא מגיעה: סל הבריאות, ביטוח משלים, ביטוח פרטי או ביטוח לאומי</li><li>מה מגיע לכם בכל מקרה, ומה רק אם יש לכם ביטוח משלים</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
     <img class="b-shot" src="images/tools/refund-tracker-phone.webp" alt="דוגמה ממעקב ההחזרים: כמה שילמתם, כמה חזר וכמה יצא מהכיס" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">🧾</span>
     <div class="b-h3">מחשבון מעקב החזרי כספים</div>
-    <div class="b-text">עוקבים אחרי הכסף עצמו: כמה שילמתם על כל בדיקה, כמה חזר ומאיפה, וכמה באמת יצא מהכיס?</div>
+    <ul class="b-pts"><li>רושמים כמה שילמתם על כל בדיקה, וכמה חזר ומאיפה</li><li>רואים כמה באמת יצא לכם מהכיס</li><li>קישור ישיר לסל ההיריון של הקופה שלכם</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.06s">
     <img class="b-shot" src="images/tools/shopping-list-phone.webp" alt="דוגמה מרשימת הקניות: תקציב, ומה נשאר ממנו" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">🛒</span>
     <div class="b-h3">מחשבון רשימת קניות ללידה</div>
-    <div class="b-text">מה באמת צריך, מה אפשר לבקש כמתנה, ואיפה שווה דווקא כן להוציא?</div>
+    <ul class="b-pts"><li>קובעים תקציב, ורואים כמה נשאר ממנו</li><li>כל פריט מסומן: הכרחי, כדאי, או עדיף לא לקנות, לפי שיטת ההאכלה שלכם</li><li>גם רשימה לתיק לחדר הלידה, ואיפה מוצאים ציוד יד שנייה</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.18s">
     <img class="b-shot" src="images/tools/child-savings-phone.webp" alt="דוגמה ממחשבון החיסכון לכל ילד: כמה יצטבר עד גיל 18 ועד גיל 21" width="360" height="417" loading="lazy" decoding="async">
     <span class="stage-emoji">📈</span>
     <div class="b-h3">מחשבון חיסכון לכל ילד</div>
-    <div class="b-text">כמה יצטבר לו עד גיל 18 ועד גיל 21, ומה ההבדל אם מכפילים את הפקדת המדינה.</div>
+    <ul class="b-pts"><li>כמה יצטבר לו עד גיל 18, וכמה אם משאירים עד גיל 21</li><li>מה ההבדל בין המסלולים, ומה קורה אם מכפילים את ההפקדה</li><li>גם אם הילד כבר נולד ויש לו כסף בחשבון</li></ul>
    </div>
    <div class="bonus-card fadeup-ready" style="--delay:.12s">
     <span class="stage-emoji">📖</span>
     <div class="b-h3">חוברת עבודה וסיכום לכל מודול</div>
-    <div class="b-text">חוברת שמלווה אתכם מודול-מודול וסיכום לכל שיעור&nbsp;</div>
+    <ul class="b-pts"><li>חוברת שמלווה אתכם מודול אחרי מודול</li><li>סיכום קצר לכל שיעור, כדי לא לחפש בסרטון</li><li>מקום לרשום את המספרים וההחלטות שלכם</li></ul>
    </div>
   </div>
 
@@ -1587,7 +1595,7 @@ function submitLead() {
 
 
 <script>
-document.querySelectorAll('.bonus-grid .bonus-card').forEach(function(c){
+document.querySelectorAll('.bonus-grid .bonus-card-x').forEach(function(c){
  var h=c.querySelector('.b-h3'); if(!h) return;
  var m=document.createElement('span'); m.className='b-more'; m.setAttribute('aria-hidden','true'); m.textContent='⌄'; h.insertAdjacentElement('afterend', m);
  c.setAttribute('role','button'); c.setAttribute('tabindex','0'); c.setAttribute('aria-expanded','false');
