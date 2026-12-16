@@ -542,6 +542,15 @@ body.anim .rv.in{opacity:1;transform:none}
 .tp-prog i{position:absolute;inset:0;background:linear-gradient(90deg,var(--sage),var(--pine));transform-origin:right;transform:scaleX(0)}
 @media (max-width:640px){.tp-brand,.tp-txt{display:none}.tp-in{padding:6px 6px 10px}.tp-prog{inset-inline:18px;bottom:3px}.tp-btn{flex:1;text-align:center;font-size:15.5px;padding:12px 14px}}
 @media (prefers-reduced-motion:reduce){.tpill{transition:none}}
+.qas.jr{grid-template-columns:1fr;max-width:720px;margin-inline:auto;position:relative;padding-inline-start:64px;gap:22px}
+.jr-svg{position:absolute;top:0;inset-inline-start:0;width:64px;height:100%;overflow:visible;pointer-events:none}
+.jr-base{fill:none;stroke:#b9c7bf;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.1 8}
+.jr-line{fill:none;stroke:var(--pine);stroke-width:2.6;stroke-linecap:round}
+.jr-tip circle{fill:var(--pine);opacity:.9}.jr-tip path{fill:#fff}
+.jr-node{position:absolute;inset-inline-start:-50px;top:22px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--pine);background:#fff;border:2px solid var(--pine);transition:background .35s,color .35s,box-shadow .35s,transform .35s}
+.qa.on .jr-node{background:var(--pine-deep);border-color:var(--pine-deep);color:#fff;box-shadow:0 6px 18px rgba(62,84,72,.35);transform:scale(1.08)}
+.qas.jr .qa{position:relative}
+@media (max-width:640px){.qas.jr{padding-inline-start:46px;gap:18px}.jr-svg{width:46px}.jr-node{inset-inline-start:-42px;width:32px;height:32px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -661,7 +670,7 @@ body.anim .rv.in{opacity:1;transform:none}
   <div class="center" style="margin-top:56px"><span class="kicker">7 פרקים, שיעורים קצרים</span>
   <h2 class="h2">מה תקבלו <em>מהקורס?</em></h2>
   <p class="lead">קורס דיגיטלי מוקלט, <strong class="em-g">בשיעורים קצרים שאפשר לראות גם מהטלפון</strong>.<br><strong>לא צריך לדעת כלום על השקעות.</strong> מתחילים מאפס, ובסוף יש לילד השקעה פתוחה שעובדת בשבילו, ואתם יודעים בדיוק מה עשיתם ולמה.</p></div>
-  <div class="qas">
+  <div class="qas jr">
    <div class="qa q0 rv"><span class="qa-emo" aria-hidden="true">🔢</span><div><span class="qa-n">פרק 1</span><b>"כמה בעצם יחכה לו?"</b><p>תדעו <strong class="em-hl">כמה כסף יכול לחכות לו</strong> כשיגדל, וכמה נכון לכם להפקיד.</p><ul class="qa-pts"><li>נראה <strong class="em-g">במספרים</strong> כמה יכול להצטבר לו עד גיל 18 ועד גיל 21, לפי סכום שנוח לכם</li><li>נסדר את <strong class="em-g">החיסכון לכל ילד</strong> שלו, כדי שגם הוא יעבוד בשבילו</li><li>נמצא את <strong class="em-g">הסכום החודשי שמתאים לכם</strong>, <strong class="em-r">בלי להיכנס למינוס</strong> <strong class="em-r">ובלי לוותר על החיים של היום</strong></li></ul></div></div>
    <div class="qa q1 rv"><span class="qa-emo" aria-hidden="true">🛡️</span><div><span class="qa-n">פרק 2</span><b>"ומה אם הכסף ייעלם?"</b><p>תבינו מה קורה לכסף שלו <strong class="em-r">כשיש משבר</strong>, ותדעו <strong class="em-hl">מה עושים</strong>.</p><ul class="qa-pts"><li>מה באמת קורה לכסף <strong class="em-r">כשהבורסה יורדת</strong>, ולמה <strong class="em-g">זה חלק מהדרך</strong></li><li>מה עושים כשיש משבר, ולמה <strong class="em-r">לא למהר למכור</strong></li><li>מה עושים <strong class="em-g">כשצריכים את הכסף דווקא עכשיו</strong></li></ul></div></div>
    <div class="qa q2 rv"><span class="qa-emo" aria-hidden="true">📍</span><div><span class="qa-n">פרק 3</span><b>"איפה נכון להשקיע לו?"</b><p>תכירו את האפשרויות, ותדעו <strong class="em-hl">מה מתאים דווקא לכם</strong>.</p><ul class="qa-pts"><li>מה זו בעצם השקעה, <strong class="em-g">בשפה פשוטה</strong> <strong class="em-r">ובלי מונחים מסובכים</strong></li><li><strong class="em-g">מה האפשרויות</strong> להשקיע לו, ומה ההבדל ביניהן</li><li>למה <strong class="em-r">כסף שיושב בבנק</strong> לא באמת גדל</li></ul></div></div>
@@ -1303,5 +1312,45 @@ function upd(){var m=+s.value,r=0.09/12,x=0;for(var i=1;i<=216;i++){x=x*(1+r)+m+
  x*=Math.pow(1+r,36);x+=582;var y=x;
  v.textContent=m.toLocaleString('en-US')+' ₪';b.textContent=fmt(y);s.setAttribute('aria-valuetext',m+' שקלים בחודש')}
 s.addEventListener('input',upd);upd()})();
+</script>
+<script>
+/* קו המסע: נמשך עם הגלילה דרך 7 הפרקים, ונקודת כל פרק מתמלאת כשהקו מגיע אליה */
+(function(){
+ var box=document.querySelector('.qas.jr'); if(!box) return;
+ var H=document.documentElement, NS='http://www.w3.org/2000/svg', cards=[].slice.call(box.querySelectorAll('.qa'));
+ cards.forEach(function(c,i){ var n=document.createElement('span'); n.className='jr-node'; n.setAttribute('aria-hidden','true'); n.textContent=('0'+(i+1)).slice(-2); c.appendChild(n); });
+ var svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','jr-svg'); svg.setAttribute('aria-hidden','true');
+ var base=document.createElementNS(NS,'path'); base.setAttribute('class','jr-base');
+ var line=document.createElementNS(NS,'path'); line.setAttribute('class','jr-line');
+ var tip=document.createElementNS(NS,'g'); tip.setAttribute('class','jr-tip');
+ tip.innerHTML='<circle r="9"></circle><path d="M-3.6,-2 L3.6,-2 L0,3.4 Z"></path>';
+ svg.appendChild(base); svg.appendChild(line); svg.appendChild(tip); box.insertBefore(svg,box.firstChild);
+ var len=0, ys=[], q=false;
+ function calm(){ return H.classList.contains('a11y-noanim')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); }
+ function build(){
+  var br=box.getBoundingClientRect(), w=svg.getBoundingClientRect().width, cx=w/2; ys=[];
+  cards.forEach(function(c){ var nd=c.querySelector('.jr-node').getBoundingClientRect(); ys.push(nd.top+nd.height/2-br.top); });
+  var d='M'+cx+',0', prev=0, amp=Math.min(14,w*.22);
+  ys.forEach(function(y,i){ var s=(i%2?1:-1)*amp, m=(prev+y)/2; d+=' C'+(cx+s)+','+(prev+(m-prev)*.9)+' '+(cx+s)+','+(m+(y-m)*.1)+' '+cx+','+y; prev=y; });
+  var end=box.getBoundingClientRect().height; d+=' L'+cx+','+end;
+  base.setAttribute('d',d); line.setAttribute('d',d); len=line.getTotalLength();
+  line.style.strokeDasharray=len; upd();
+ }
+ function lenAtY(y){ var lo=0,hi=len; for(var k=0;k<22;k++){ var mid=(lo+hi)/2; if(line.getPointAtLength(mid).y<y) lo=mid; else hi=mid; } return lo; }
+ function upd(){ q=false; if(!len) return;
+  var y=calm()? 1e9 : innerHeight*0.62-box.getBoundingClientRect().top;
+  var l=y<=0?0:(y>=box.getBoundingClientRect().height?len:lenAtY(y));
+  line.style.strokeDashoffset=(len-l).toFixed(1);
+  var pt=line.getPointAtLength(Math.max(l,0.01)); tip.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+')');
+  tip.style.opacity=(l>2&&l<len-2)?1:0;
+  cards.forEach(function(c,i){ c.classList.toggle('on', pt.y>=ys[i]-2 || l>=len-2); });
+ }
+ addEventListener('scroll',function(){ if(!q){ q=true; requestAnimationFrame(upd); } },{passive:true});
+ addEventListener('resize',function(){ clearTimeout(build.t); build.t=setTimeout(build,120); });
+ function later(){ clearTimeout(build.t); build.t=setTimeout(build,120); }
+ cards.forEach(function(c){ c.addEventListener('transitionend',later); });
+ addEventListener('load',build); build();
+ new MutationObserver(upd).observe(H,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body></html>
