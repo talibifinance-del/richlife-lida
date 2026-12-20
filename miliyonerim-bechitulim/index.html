@@ -283,8 +283,9 @@ strong{font-weight:700}
 :focus-visible{outline:3px solid var(--peach-ink);outline-offset:2px}
 
 /* כניסה עדינה בגלילה (רק כשיש JS) */
-body.anim .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-body.anim .rv.in{opacity:1;transform:none}
+body.anim .rv{transform:none}
+/* במה: דהוי לפני שמגיעים, מתבהר תוך כדי גלילה (JS קובע opacity/translate) */
+body.stage .st{will-change:opacity}
 
 @media (max-width:880px){
   .sec{padding:54px 0}
@@ -738,7 +739,7 @@ body.anim .rv.in{opacity:1;transform:none}
     <div class="p-pre">3 תשלומים של</div>
     <div class="p-num">99 ₪</div>
     <div class="p-split">או תשלום אחד של 297 ₪</div>
-    <div class="guar"><span aria-hidden="true">🤍</span><div><b>14 יום, החזר מלא</b><p>אם <strong class="em-g">תוך 14 יום</strong> תרגישו שהקורס לא בשבילכם, כותבים לי ומקבלים <strong class="em-hl">את כל הכסף בחזרה</strong>. <strong class="em-hl-r">בלי טפסים ובלי שאלות</strong>.</p></div></div>
+    <div class="guar"><span aria-hidden="true">🤍</span><div><b>14 יום, החזר מלא</b><p>אם <strong class="em-g">תוך 14 ימים</strong> תרגישו שלא קיבלתם ערך מהקורס הזה, תכתבו לי <strong class="em-hl">ותקבלו את הכסף בחזרה</strong>. <strong class="em-hl-r">בלי טפסים ובלי שאלות</strong>.</p></div></div>
     <form class="lead-form" id="join-form" onsubmit="return false;">
      <input type="text" id="lf_name" placeholder="שם" maxlength="80" autocomplete="name" required aria-label="שם">
      <input type="email" id="lf_email" placeholder="מייל" maxlength="255" autocomplete="email" required aria-label="מייל">
@@ -1372,6 +1373,32 @@ s.addEventListener('input',upd);upd()})();
  if(window.ResizeObserver) new ResizeObserver(later).observe(document.body);
  new MutationObserver(upd).observe(H,{attributes:true,attributeFilter:['class']});
  build();
+})();
+</script>
+<script>
+/* במה: כל פריט מתחיל דהוי ומתבהר ככל שגוללים אליו; מה שהואר נשאר מואר */
+(function(){
+ var H=document.documentElement;
+ function calm(){ return H.classList.contains('a11y-noanim')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); }
+ var SEL='.kicker,.h2,h3,.lead,.small-n,.rv,.rb-track,.rb-hint,.rb-small,.rb-bank,.cta-row,.faq details,.coupon,.shots-lead';
+ var all=[].slice.call(document.querySelectorAll('section')).reduce(function(a,s){return a.concat([].slice.call(s.querySelectorAll(SEL)))},[]);
+ var items=all.filter(function(el){ for(var p=el.parentElement;p;p=p.parentElement){ if(all.indexOf(p)>-1) return false; } return true; });
+ if(!items.length) return;
+ var MIN=.15, best=items.map(function(){return 0}), still=items.map(function(el){ return !!el.closest('.qas,.coupon'); });
+ document.body.classList.add('stage'); items.forEach(function(el){el.classList.add('st')});
+ function paint(i,p){ var el=items[i]; el.style.opacity=(MIN+(1-MIN)*p).toFixed(3); el.style.translate=still[i]?'':'0 '+((1-p)*26).toFixed(1)+'px'; }
+ function off(){ items.forEach(function(el,i){ best[i]=1; el.style.opacity=''; el.style.translate=''; }); }
+ var q=false;
+ function upd(){ q=false; if(calm()){ off(); return; }
+  var vh=innerHeight, end=scrollY+vh>=H.scrollHeight-4;
+  for(var i=0;i<items.length;i++){ if(best[i]>=1) continue;
+   var t=items[i].getBoundingClientRect().top, p=end?1:Math.min(1,Math.max(0,(vh*.94-t)/(vh*.36)));
+   p=p*p*(3-2*p); if(p>best[i]){ best[i]=p; paint(i,p); } else if(best[i]===0) paint(i,0); }
+ }
+ function req(){ if(!q){ q=true; requestAnimationFrame(upd); } }
+ addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('load',req);
+ new MutationObserver(req).observe(H,{attributes:true,attributeFilter:['class']});
+ upd();
 })();
 </script>
 </body></html>
